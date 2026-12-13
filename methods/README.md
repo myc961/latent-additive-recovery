@@ -2,6 +2,8 @@
 
 [项目首页](../README.md) · [全部结果](../results/README.md) · [实测与预测](../gallery/README.md) · [训练与验证曲线](../learning-curves/README.md)
 
+[模块组合与论文来源](modules.md) · [234 项配置详解](catalog/README.md) · [实验代码节选](implementation/README.md)
+
 给定一组三靶扰动和它的子条件，能否恢复一个单靶相对同批对照的平均表达变化？输出是 2,000 个基因的效应向量。三靶组中的三个目标分别预测，先逐方向评分，再等权平均。
 
 | 方法 | 核心问题 | 训练及校准 |

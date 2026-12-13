@@ -2,6 +2,8 @@
 
 [逐靶成绩](results/README.md) · [预测与训练曲线](learning-curves/README.md) · [消融实验](results/ablations.md) · [全部配置](results/exploration/README.md) · [数据划分](protocol/README.md) · [复算](VERIFICATION.md) · [Word 总表](results/method-report.docx)
 
+[模块组合与论文来源](methods/modules.md) · [234 项配置详解](methods/catalog/README.md) · [实验代码节选](methods/implementation/README.md)
+
 ## 评分总表
 
 在两个数据集各选四组三靶，每组轮流恢复 A、B 和 C。**Tune001 的四种设置的平均 ATE-Pearson 为 0.702271，比原版高 0.014151**。在这三种改法中，Tune001 在 GSE90063 两项得分最高，CellFMPT 在 GSE211862 两项得分最高。单项最大增幅为 +0.029380。
@@ -99,7 +101,7 @@
 
 **如何理解差值**　表中是 ATE-Pearson 的绝对变化。六个种子共用相同划分，部分组还共用细胞。[旧版单种子与本版六种子对照](VERIFICATION.md)列出了原版的对应分数及硬件差异。六个种子不能当作六次独立生物实验。零测与全测使用的测试细胞不同，只在相同数据集和测量设置内比较方法。
 
-**如何理解排名**　首页重点分析三种改法。纳入集成后，[192 个完整配置](results/exploration/README.md)中最高分为 Pool11100 的 0.703342，较原版提高 0.015222，较三份原版预测集成的均分高 0.002373。多次比较复用了同一批测试结果，排名具有探索性。另有 [42 个补充配置](results/exploration/supplement.md)单独报告。
+**如何理解排名**　首页重点分析三种改法。纳入集成后，[192 个完整配置](results/exploration/README.md)中最高分为 [Pool11100](methods/catalog/Pool11100.md) 的 0.703342，较原版提高 0.015222，较三份原版预测集成的均分高 0.002373。多次比较复用了同一批测试结果，排名具有探索性。另有 [42 个补充配置](results/exploration/supplement.md)单独报告。
 
 ## 实测与预测 · 训练和验证曲线
 
@@ -173,6 +175,8 @@ python learning-curves/redraw.py --check
 主表的四个方案和简单基线提供逐基因效应向量。其他完整配置可从逐方向记录重新汇总。原始单细胞矩阵、检查点与覆盖全部配置的端到端训练流程未打包。
 
 ## 方法与论文总表
+
+[29 类改动与全部 234 项配置](methods/catalog/README.md) · [逐项来源与开关 CSV](methods/catalog/configurations.csv) · [逐项分数与对照 CSV](methods/catalog/scores.csv)
 
 | 方案 | 需要解决的问题 | 实际实现 | 比较依据 |
 | --- | --- | --- | --- |

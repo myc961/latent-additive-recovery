@@ -1,0 +1,39 @@
+# Cross1001 · 跨主干门控
+
+[配置索引](README.md) · [同类比较](group-cross.md) · [分数总表](../../results/exploration/README.md) · [评价公式](../../results/formulas.md)
+
+**主表 · 6 个种子**　图分支和群体损失是否改变同一校正层的效果？
+
+| 设计项 | 说明 |
+| --- | --- |
+| 模型起点 | LatentAdditive 的 CHAT-GNN 变体，主干选点后冻结，只训练门控。 |
+| 模块与开关 | G=1 八条件图两层传播，E=0 仅细胞重建，N=0 全局共享权重，C=1 加方向损失。 |
+| 改动位置与计算 | 图中相差一靶的条件连边。按当前主干 F 重建候选，含 F、单靶残差校正、全测单靶均值、双靶和三靶差分及其残差校正、两种背景均值。零测以其余单靶作代理。全测按批次将单靶训练细胞分半，互换输入和监督。各基因共享同一组比例。 |
+| 计算式或目标 | 预测 = Σ 候选值 × softmax(全局分数)，初始 F 权重为 0.5 |
+| 训练、校准与选点 | 主干用细胞重建。门控用混合后预测的标准化 MSE 加 0.2 × (1−Pearson)。Adam 最多 100 步，耐心 15 步，按跨批平均的可见单靶验证 MSE 选最低点，含第 0 步。 |
+| 灵感与出处 | [局部专家混合（1991）](https://www.cs.toronto.edu/~hinton/absps/jjnh91.pdf) 启发候选加权，[Noise2Noise（2018）](https://proceedings.mlr.press/v80/lehtinen18a.html) 启发分半监督。[CHAT-GNN（ICDM 2024）](https://ieeexplore.ieee.org/document/10884168) [公式 6（2025 年预印本）](https://arxiv.org/html/2503.00578v1) 启发逐通道图传播。[OCCAM（2026，预印本）](https://arxiv.org/html/2611.21959v1) 启发效应监督，本项目另定损失。 |
+| 设计性质 | 跨主干组合，固定门控和候选种类，比较替换主干的影响。 |
+
+**相关配置**　[CHAT-GNN](CHAT-GNN.md) · [Gate1101](Gate1101.md) · [LatentAdditive (Base)](Base.md)
+
+## 实验结果
+
+各项先按靶点和种子独立评分，再等权平均。Δ 为 ATE-Pearson 的绝对差，使用未取整记录。最后一列使用与本项完全对应的种子、方向和测量设置。
+
+| 设置 | ATE-Pearson ↑ | ATE-R² ↑ | Top20 Pearson ↑ | Top20 R² ↑ | Δ 原版 | Δ [Gate1101](Gate1101.md) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GSE90063 · 零测 | 0.686669 | 0.279665 | 0.921058 | 0.732075 | +0.011713 | +0.007576 |
+| GSE90063 · 全测 | 0.638055 | 0.389652 | 0.894034 | 0.632559 | +0.012858 | −0.000427 |
+| GSE211862 · 零测 | 0.641002 | 0.239981 | 0.811071 | 0.322672 | −0.006046 | −0.006701 |
+| GSE211862 · 全测 | 0.800975 | 0.670328 | 0.936548 | 0.731625 | −0.004306 | −0.000733 |
+| **四项等权平均** | **0.691675** | **0.394907** | **0.890678** | **0.604733** | **+0.003555** | **−0.000071** |
+
+与 [Gate1101](Gate1101.md) 逐方向比较，在 48 个方向中，24 个更高、24 个更低、0 个近似持平。按同一方向的平均差判断，差的绝对值不超过 0.000001 计为持平。方向间可能共享细胞。这是描述性比较。
+
+## 实现与数据
+
+[model.py](../implementation/model.md) · [fit.py](../implementation/fit.md) · [cross_gate/inputs.py](../implementation/cross_gate-inputs.md) · [cross_gate/train.py](../implementation/cross_gate-train.md)
+
+[配置计算明细](scores.csv) · [评分核验](../../VERIFICATION.md) · [GSE90063 · 零测](../../results/exploration/targets/GSE90063-zero.csv) · [GSE90063 · 全测](../../results/exploration/targets/GSE90063-full.csv) · [GSE211862 · 零测](../../results/exploration/targets/GSE211862-zero.csv) · [GSE211862 · 全测](../../results/exploration/targets/GSE211862-full.csv)
+
+原始分数表按 `Cross1001` 检索。代码链接为原脚本中对应计算的节选。论文链接说明设计思路，项目内的组合编号不表示原文独立提出了这一整套配置。
