@@ -1,0 +1,184 @@
+# LatentAdditive · 从三靶组合恢复单靶效应
+
+[逐靶成绩](results/README.md) · [预测与训练曲线](learning-curves/README.md) · [消融实验](results/ablations.md) · [全部配置](results/exploration/README.md) · [数据划分](protocol/README.md) · [复算](VERIFICATION.md) · [Word 总表](results/method-report.docx)
+
+## 评分总表
+
+在两个数据集各选四组三靶，每组轮流恢复 A、B 和 C。**Tune001 的四种设置的平均 ATE-Pearson 为 0.702271，比原版高 0.014151**。在这三种改法中，Tune001 在 GSE90063 两项得分最高，CellFMPT 在 GSE211862 两项得分最高。单项最大增幅为 +0.029380。
+
+### ATE-Pearson ↑ · 每折 2,000 个基因
+
+| 方法或基线 | GSE90063 · 零测 | GSE90063 · 全测 | GSE211862 · 零测 | GSE211862 · 全测 | 四项均分 | 相对原版 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [Tune001](methods/Tune001.md) | 0.691130 | 0.654577 | 0.652615 | 0.810762 | 0.702271 | +0.014151 |
+| [SumABC](methods/SumABC.md) | 0.686366 | 0.653615 | 0.652990 | 0.808072 | 0.700261 | +0.012140 |
+| [CellFMPT](methods/CellFMPT.md) | 0.678271 | 0.638109 | 0.654915 | 0.812737 | 0.696008 | +0.007887 |
+| [LatentAdditive](methods/Base.md) | 0.674956 | 0.625197 | 0.647048 | 0.805282 | 0.688120 | 参照 |
+| 训练条件平均效应 | 0.632084 | 0.585246 | 0.406495 | 0.447598 | 0.517856 |  |
+| 双靶减搭档 | 0.176190 | 0.163275 | 0.558353 | 0.548352 | 0.361542 |  |
+| 三靶校正 | 0.136500 | 0.119930 | 0.518263 | 0.509715 | 0.321102 |  |
+| 三靶减双靶 | −0.039530 | −0.025973 | 0.444668 | 0.436118 | 0.203821 |  |
+| 可见单靶训练均值 | 不适用 | 0.621186 | 不适用 | 0.811095 | 不适用 |  |
+| 零效应 | — | — | — | — | — |  |
+
+模型按四项平均分降序排列，下面六行是固定基线。每个还原方向先对六个随机种子的分数取平均，每组再对三个目标取平均，最后对四组等权平均。基线无需重复拟合。差值由未取整的分数计算。零效应预测恒为零，Pearson 无定义，记为「—」。
+
+<details>
+<summary><strong>展开全部四项指标和基线</strong>　ATE-Pearson、ATE-R²、Top20 Pearson、Top20 R²</summary>
+
+#### [GSE90063 · 零测](results/GSE90063-zero.md)
+
+| 方法或基线 | ATE-Pearson ↑ | ATE-R² ↑ | Top20 Pearson ↑ | Top20 R² ↑ |
+| --- | ---: | ---: | ---: | ---: |
+| [Tune001](methods/Tune001.md) | 0.691130 | 0.197355 | 0.918944 | 0.728409 |
+| [SumABC](methods/SumABC.md) | 0.686366 | 0.216919 | 0.918465 | 0.734526 |
+| [CellFMPT](methods/CellFMPT.md) | 0.678271 | 0.192724 | 0.918498 | 0.737738 |
+| [LatentAdditive](methods/Base.md) | 0.674956 | 0.158023 | 0.915879 | 0.720587 |
+| 训练条件平均效应 | 0.632084 | −0.140111 | 0.904821 | 0.662300 |
+| 双靶减搭档 | 0.176190 | −1.045752 | 0.644470 | 0.376325 |
+| 三靶校正 | 0.136500 | −13.108274 | 0.568074 | −2.301454 |
+| 三靶减双靶 | −0.039530 | −8.606235 | −0.224433 | −2.944869 |
+| 零效应 | — | −0.037748 | — | −0.227270 |
+
+#### [GSE90063 · 全测](results/GSE90063-full.md)
+
+| 方法或基线 | ATE-Pearson ↑ | ATE-R² ↑ | Top20 Pearson ↑ | Top20 R² ↑ |
+| --- | ---: | ---: | ---: | ---: |
+| [Tune001](methods/Tune001.md) | 0.654577 | 0.411072 | 0.897403 | 0.665671 |
+| [SumABC](methods/SumABC.md) | 0.653615 | 0.406654 | 0.900405 | 0.656355 |
+| [CellFMPT](methods/CellFMPT.md) | 0.638109 | 0.383710 | 0.898360 | 0.652671 |
+| [LatentAdditive](methods/Base.md) | 0.625197 | 0.368748 | 0.897696 | 0.644114 |
+| 可见单靶训练均值 | 0.621186 | 0.350298 | 0.869718 | 0.651166 |
+| 训练条件平均效应 | 0.585246 | 0.119293 | 0.844148 | 0.658458 |
+| 双靶减搭档 | 0.163275 | −0.652599 | 0.436598 | 0.100400 |
+| 三靶校正 | 0.119930 | −8.115820 | 0.467186 | −1.432607 |
+| 三靶减双靶 | −0.025973 | −5.336829 | −0.198212 | −2.350569 |
+| 零效应 | — | −0.060139 | — | −0.483107 |
+
+#### [GSE211862 · 零测](results/GSE211862-zero.md)
+
+| 方法或基线 | ATE-Pearson ↑ | ATE-R² ↑ | Top20 Pearson ↑ | Top20 R² ↑ |
+| --- | ---: | ---: | ---: | ---: |
+| [CellFMPT](methods/CellFMPT.md) | 0.654915 | 0.362593 | 0.826134 | 0.401213 |
+| [SumABC](methods/SumABC.md) | 0.652990 | 0.348244 | 0.812162 | 0.399870 |
+| [Tune001](methods/Tune001.md) | 0.652615 | 0.370999 | 0.816852 | 0.408956 |
+| [LatentAdditive](methods/Base.md) | 0.647048 | 0.350221 | 0.810525 | 0.395983 |
+| 双靶减搭档 | 0.558353 | 0.226082 | 0.662218 | 0.318596 |
+| 三靶校正 | 0.518263 | −0.690420 | 0.624765 | 0.216338 |
+| 三靶减双靶 | 0.444668 | −0.130746 | 0.612004 | 0.013022 |
+| 训练条件平均效应 | 0.406495 | −2.640727 | 0.637065 | −1.403362 |
+| 零效应 | — | −0.133910 | — | −0.948300 |
+
+#### [GSE211862 · 全测](results/GSE211862-full.md)
+
+| 方法或基线 | ATE-Pearson ↑ | ATE-R² ↑ | Top20 Pearson ↑ | Top20 R² ↑ |
+| --- | ---: | ---: | ---: | ---: |
+| [CellFMPT](methods/CellFMPT.md) | 0.812737 | 0.685730 | 0.933785 | 0.709143 |
+| [Tune001](methods/Tune001.md) | 0.810762 | 0.682810 | 0.938962 | 0.725583 |
+| [SumABC](methods/SumABC.md) | 0.808072 | 0.675131 | 0.937799 | 0.719690 |
+| [LatentAdditive](methods/Base.md) | 0.805282 | 0.674481 | 0.933607 | 0.697420 |
+| 可见单靶训练均值 | 0.811095 | 0.669247 | 0.937983 | 0.643931 |
+| 双靶减搭档 | 0.548352 | 0.306101 | 0.574714 | −0.245515 |
+| 三靶校正 | 0.509715 | −0.338096 | 0.531059 | −0.021179 |
+| 训练条件平均效应 | 0.447598 | −1.139946 | 0.637623 | −2.297972 |
+| 三靶减双靶 | 0.436118 | 0.003516 | 0.550160 | −2.024906 |
+| 零效应 | — | −0.062139 | — | −9.283848 |
+
+
+</details>
+
+[四项评分和基线公式](results/formulas.md) · [全部设置 CSV](results/scores-summary.csv) · [每组三靶平均](results/scores-per-triplet.csv) · [逐靶点均分](results/scores-per-target.csv) · [逐种子分数](results/main.csv)
+
+### 三种改法各提高了多少
+
+| 方案减原版 | GSE90063 · 零测 | GSE90063 · 全测 | GSE211862 · 零测 | GSE211862 · 全测 | 提高的方向 | 均分提高的种子 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [Tune001](methods/Tune001.md) | +0.016174 | +0.029380 | +0.005567 | +0.005480 | 45/48 | 6/6 |
+| [SumABC](methods/SumABC.md) | +0.011410 | +0.028418 | +0.005942 | +0.002790 | 41/48 | 6/6 |
+| [CellFMPT](methods/CellFMPT.md) | +0.003315 | +0.012912 | +0.007867 | +0.007456 | 42/48 | 6/6 |
+
+**如何理解差值**　表中是 ATE-Pearson 的绝对变化。六个种子共用相同划分，部分组还共用细胞。[旧版单种子与本版六种子对照](VERIFICATION.md)列出了原版的对应分数及硬件差异。六个种子不能当作六次独立生物实验。零测与全测使用的测试细胞不同，只在相同数据集和测量设置内比较方法。
+
+**如何理解排名**　首页重点分析三种改法。纳入集成后，[192 个完整配置](results/exploration/README.md)中最高分为 Pool11100 的 0.703342，较原版提高 0.015222，较三份原版预测集成的均分高 0.002373。多次比较复用了同一批测试结果，排名具有探索性。另有 [42 个补充配置](results/exploration/supplement.md)单独报告。
+
+## 实测与预测 · 训练和验证曲线
+
+每幅图按行轮换三个还原目标，按列比较原版与三种改法。横轴为实测效应，纵轴为预测效应，虚线表示两者相等。每个面板叠加六个种子的预测，图上分数取六个独立算出的分数的平均值。
+
+| 设置 | 逐靶结果 | 预测与训练曲线 | 第 1 组 | 第 2 组 | 第 3 组 | 第 4 组 |
+| --- | --- | --- | --- | --- | --- | --- |
+| [GSE90063 · 零测](gallery/GSE90063-zero.md) | [分数](results/GSE90063-zero.md) | [12 个方向](learning-curves/GSE90063-zero.md) | [查看大图](gallery/plots/GSE90063-zero-p1.png) | [查看大图](gallery/plots/GSE90063-zero-p2.png) | [查看大图](gallery/plots/GSE90063-zero-p3.png) | [查看大图](gallery/plots/GSE90063-zero-p4.png) |
+| [GSE90063 · 全测](gallery/GSE90063-full.md) | [分数](results/GSE90063-full.md) | [12 个方向](learning-curves/GSE90063-full.md) | [查看大图](gallery/plots/GSE90063-full-p1.png) | [查看大图](gallery/plots/GSE90063-full-p2.png) | [查看大图](gallery/plots/GSE90063-full-p3.png) | [查看大图](gallery/plots/GSE90063-full-p4.png) |
+| [GSE211862 · 零测](gallery/GSE211862-zero.md) | [分数](results/GSE211862-zero.md) | [12 个方向](learning-curves/GSE211862-zero.md) | [查看大图](gallery/plots/GSE211862-zero-p1.png) | [查看大图](gallery/plots/GSE211862-zero-p2.png) | [查看大图](gallery/plots/GSE211862-zero-p3.png) | [查看大图](gallery/plots/GSE211862-zero-p4.png) |
+| [GSE211862 · 全测](gallery/GSE211862-full.md) | [分数](results/GSE211862-full.md) | [12 个方向](learning-curves/GSE211862-full.md) | [查看大图](gallery/plots/GSE211862-full-p1.png) | [查看大图](gallery/plots/GSE211862-full-p2.png) | [查看大图](gallery/plots/GSE211862-full-p3.png) | [查看大图](gallery/plots/GSE211862-full-p4.png) |
+
+<table>
+<tr><td width="50%"><strong>GSE90063 · 零测 · 第 1 组</strong><br><a href="gallery/plots/GSE90063-zero-p1.png"><img src="gallery/plots/GSE90063-zero-p1.png" alt="GSE90063 · 零测 第 1 组实测与预测" width="100%"></a></td><td width="50%"><strong>GSE90063 · 全测 · 第 1 组</strong><br><a href="gallery/plots/GSE90063-full-p1.png"><img src="gallery/plots/GSE90063-full-p1.png" alt="GSE90063 · 全测 第 1 组实测与预测" width="100%"></a></td></tr>
+<tr><td width="50%"><strong>GSE211862 · 零测 · 第 1 组</strong><br><a href="gallery/plots/GSE211862-zero-p1.png"><img src="gallery/plots/GSE211862-zero-p1.png" alt="GSE211862 · 零测 第 1 组实测与预测" width="100%"></a></td><td width="50%"><strong>GSE211862 · 全测 · 第 1 组</strong><br><a href="gallery/plots/GSE211862-full-p1.png"><img src="gallery/plots/GSE211862-full-p1.png" alt="GSE211862 · 全测 第 1 组实测与预测" width="100%"></a></td></tr>
+</table>
+
+<details>
+<summary>第 2 组 · 展开四种设置的预测图</summary>
+
+<table>
+<tr><td width="50%"><strong>GSE90063 · 零测 · 第 2 组</strong><br><a href="gallery/plots/GSE90063-zero-p2.png"><img src="gallery/plots/GSE90063-zero-p2.png" alt="GSE90063 · 零测 第 2 组实测与预测" width="100%"></a></td><td width="50%"><strong>GSE90063 · 全测 · 第 2 组</strong><br><a href="gallery/plots/GSE90063-full-p2.png"><img src="gallery/plots/GSE90063-full-p2.png" alt="GSE90063 · 全测 第 2 组实测与预测" width="100%"></a></td></tr>
+<tr><td width="50%"><strong>GSE211862 · 零测 · 第 2 组</strong><br><a href="gallery/plots/GSE211862-zero-p2.png"><img src="gallery/plots/GSE211862-zero-p2.png" alt="GSE211862 · 零测 第 2 组实测与预测" width="100%"></a></td><td width="50%"><strong>GSE211862 · 全测 · 第 2 组</strong><br><a href="gallery/plots/GSE211862-full-p2.png"><img src="gallery/plots/GSE211862-full-p2.png" alt="GSE211862 · 全测 第 2 组实测与预测" width="100%"></a></td></tr>
+</table>
+
+</details>
+
+<details>
+<summary>第 3 组 · 展开四种设置的预测图</summary>
+
+<table>
+<tr><td width="50%"><strong>GSE90063 · 零测 · 第 3 组</strong><br><a href="gallery/plots/GSE90063-zero-p3.png"><img src="gallery/plots/GSE90063-zero-p3.png" alt="GSE90063 · 零测 第 3 组实测与预测" width="100%"></a></td><td width="50%"><strong>GSE90063 · 全测 · 第 3 组</strong><br><a href="gallery/plots/GSE90063-full-p3.png"><img src="gallery/plots/GSE90063-full-p3.png" alt="GSE90063 · 全测 第 3 组实测与预测" width="100%"></a></td></tr>
+<tr><td width="50%"><strong>GSE211862 · 零测 · 第 3 组</strong><br><a href="gallery/plots/GSE211862-zero-p3.png"><img src="gallery/plots/GSE211862-zero-p3.png" alt="GSE211862 · 零测 第 3 组实测与预测" width="100%"></a></td><td width="50%"><strong>GSE211862 · 全测 · 第 3 组</strong><br><a href="gallery/plots/GSE211862-full-p3.png"><img src="gallery/plots/GSE211862-full-p3.png" alt="GSE211862 · 全测 第 3 组实测与预测" width="100%"></a></td></tr>
+</table>
+
+</details>
+
+<details>
+<summary>第 4 组 · 展开四种设置的预测图</summary>
+
+<table>
+<tr><td width="50%"><strong>GSE90063 · 零测 · 第 4 组</strong><br><a href="gallery/plots/GSE90063-zero-p4.png"><img src="gallery/plots/GSE90063-zero-p4.png" alt="GSE90063 · 零测 第 4 组实测与预测" width="100%"></a></td><td width="50%"><strong>GSE90063 · 全测 · 第 4 组</strong><br><a href="gallery/plots/GSE90063-full-p4.png"><img src="gallery/plots/GSE90063-full-p4.png" alt="GSE90063 · 全测 第 4 组实测与预测" width="100%"></a></td></tr>
+<tr><td width="50%"><strong>GSE211862 · 零测 · 第 4 组</strong><br><a href="gallery/plots/GSE211862-zero-p4.png"><img src="gallery/plots/GSE211862-zero-p4.png" alt="GSE211862 · 零测 第 4 组实测与预测" width="100%"></a></td><td width="50%"><strong>GSE211862 · 全测 · 第 4 组</strong><br><a href="gallery/plots/GSE211862-full-p4.png"><img src="gallery/plots/GSE211862-full-p4.png" alt="GSE211862 · 全测 第 4 组实测与预测" width="100%"></a></td></tr>
+</table>
+
+</details>
+
+[16 张预测拼图](gallery/README.md) · [48 张逐靶训练图](learning-curves/README.md) · [验证选点](learning-curves/checkpoints.csv) · [逐步记录](learning-curves/traces.csv)
+
+**训练记录**　288 次群体均值微调中，83 次在验证集上选中了更新前的权重。残差分支有 18 次选中第 0 步。CellFMPT 复用原版主干，通过验证数据估计权重，没有独立的神经网络损失曲线。验证集早停本身不能证明收敛。
+
+## 任务、数据与复算
+
+以恢复 A 为例，训练可以看到对照、B、C、AB、AC、BC、ABC。目标是估计 A 单独作用时相对同批训练对照的平均表达变化。A 在组合中出现过。
+
+| 设置 | A 单靶的使用方式 | GSE90063 第 1 组 Stat3 |
+| --- | --- | --- |
+| 零测 | A 单靶训练与验证均隐藏。仅用冻结的约 30% 评分，其余单靶闲置 | 355 个测试细胞 |
+| 全测 | 各条件按约 70% / 15% / 15% 分训练、验证、测试，A 也参与 | 176 个测试细胞 |
+
+[数据标签、细胞数及划分](protocol/README.md) · [48 个方向的划分指纹](protocol/folds.csv) · [消融对照](results/ablations.md) · [验证范围](VERIFICATION.md) · [从原始数据重训原版单折](training/README.md)
+
+在本仓库根目录运行以下命令即可离线复算存档分数，安装依赖时可能需要联网。
+
+```bash
+python -m pip install -r requirements.txt
+python verify.py
+python learning-curves/redraw.py --check
+```
+
+主表的四个方案和简单基线提供逐基因效应向量。其他完整配置可从逐方向记录重新汇总。原始单细胞矩阵、检查点与覆盖全部配置的端到端训练流程未打包。
+
+## 方法与论文总表
+
+| 方案 | 需要解决的问题 | 实际实现 | 比较依据 |
+| --- | --- | --- | --- |
+| [LatentAdditive](methods/Base.md) | 如何从组合中估计单靶效应 | 编码对照与扰动，在潜空间相加后解码 | [PerturBench](https://arxiv.org/abs/2408.10609) 的任务适配版 |
+| [Tune001](methods/Tune001.md) | 细胞重建误差与群体效应评分不完全一致 | 按条件均值微调，再用验证集学习非负组合权重 | 与仅校准的 FBMPT 相比，均分提高 0.000481 |
+| [SumABC](methods/SumABC.md) | 对照重建、效应幅度及残差是否需要分别处理 | 在原版预测上叠加三个分支的校正量 | 与三项校正取均值的 MeanABC 相比，提高 0.005892 |
+| [CellFMPT](methods/CellFMPT.md) | 不同表达方向的组内变异是否影响差分可靠性 | 将表达空间分为两部分，分别融合模型和经验估计 | 与统一权重的 FMPT 相比，提高 0.001525 |
+
+后三个名称为本项目的实验配置。各方法页列出参考论文、公式、实现和局限。可继续查看[方法代码与复算样例](methods/README.md)、[Word 方法总表](results/method-report.docx)及[完整实验排名](results/exploration/README.md)。
