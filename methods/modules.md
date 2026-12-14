@@ -1,5 +1,7 @@
 # 从 LatentAdditive 到各个组合
 
+[CellFMPT、Tune001、S 的论文依据与设计沿革](cts/README.md) · [四种组合消融](cts/results.md) · [训练曲线](cts/curves.md)
+
 [P、R、S 七项消融](prs/README.md) · [29 类改动的出处与创新点](provenance.md)
 
 新增消融的 P、R、S 分别指配对保留、可靠性学习和共享与特异效应。下文 Pool、FMPT 的同名字母沿用各自定义。

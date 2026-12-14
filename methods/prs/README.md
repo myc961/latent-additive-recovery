@@ -38,6 +38,10 @@
 
 ### S 共享与特异效应
 
+[S 的文献与项目来源](../cts/README.md#shared) · [与 CellFMPT、Tune001 的新组合](../cts/results.md)
+
+后续查阅发现，Wang 等的 [Dueling Network，ICML 2016，公式 9](https://proceedings.mlr.press/v48/wangf16.pdf#page=5) 同样将特异项减去均值再加上共同项。此处将该文列作结构相关工作，原实验没有采用强化学习。
+
 **能否把同批共同偏差与靶点差异分开？**
 
 [LoRA](https://arxiv.org/abs/2106.09685)启发了早期低维更新的尝试。S 的直接项目来源是 [Dual111](../catalog/Dual111.md)。这里使用两个独立的非线性网络，未向原版权重矩阵注入 LoRA 更新。

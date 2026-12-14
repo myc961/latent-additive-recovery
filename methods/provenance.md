@@ -1,5 +1,7 @@
 # LatentAdditive 改动的出处与创新点
 
+[CellFMPT、Tune001、S 的论文依据与设计沿革](cts/README.md) · [四种组合消融](cts/results.md) · [训练曲线](cts/curves.md)
+
 [首页](../README.md) · [P、R、S 七项实验](prs/README.md) · [历史 234 项逐个查](catalog/README.md) · [逐项来源 CSV](catalog/configurations.csv) · [代码节选](implementation/README.md)
 
 **如何理解这里的创新点。** 下面分开列出借用的思想、为三靶还原单靶设计的计算步骤，以及能检验这一步的对照。配置名只标识本项目的实现。调整超参数、关掉分支、固定加权或选出较高的分数，本身不构成架构创新。尚未完成全面的新颖性检索，无法据此宣称任何一项是首次提出。

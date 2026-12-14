@@ -1,5 +1,7 @@
 # Tune001 · 群体微调与多来源校准
 
+[OCCAM 的启发与 001 三位开关](cts/README.md#tune001) · [和 CellFMPT、S 的组合消融](cts/results.md)
+
 [方法索引](README.md) · [主干](Base.md) · [预测图](../gallery/README.md) · [训练曲线](../learning-curves/README.md)
 
 ## 从细胞重建转向群体均值

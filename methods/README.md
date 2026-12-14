@@ -1,5 +1,7 @@
 # 三靶恢复单靶的四种预测方案
 
+[CellFMPT、Tune001、S 的论文依据与设计沿革](cts/README.md) · [四种组合消融](cts/results.md) · [训练曲线](cts/curves.md)
+
 [P、R、S 七项消融](prs/README.md) · [29 类改动的出处与创新点](provenance.md)
 
 本页保留原版和三个历史重点方案。新增七项以相同原版为参照，单独列出。

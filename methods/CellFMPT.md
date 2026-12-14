@@ -1,5 +1,7 @@
 # CellFMPT · 按条件内变异分别组合预测
 
+[设计动机、PCA 与堆叠回归的出处](cts/README.md#cellfmpt) · [与 Tune001、S 的组合消融](cts/results.md)
+
 [方法索引](README.md) · [主干](Base.md) · [预测图](../gallery/README.md) · [训练曲线](../learning-curves/README.md)
 
 ## 为什么分开拟合

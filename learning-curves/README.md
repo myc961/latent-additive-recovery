@@ -1,5 +1,7 @@
 # 训练轨迹、验证选点与单靶预测
 
+[CellFMPT、Tune001 和 S 组合实验的训练损失、验证误差与选点](../methods/cts/curves.md)
+
 [首页](../README.md) · [实测与预测图](../gallery/README.md) · [逐步日志](traces.csv) · [选点记录](checkpoints.csv) · [逐种子测试分数](../results/main.csv)
 
 四个方案共用 LatentAdditive 主干。每个还原方向提供一张图，按行放置 6 个种子，按列展示 3 个实际训练阶段。同一组三靶的实测与预测图和损失曲线放在一起。

@@ -1,5 +1,9 @@
 # 逐组合、逐靶与逐种子结果
 
+[九项方案及组合对照](../methods/cts/results.md) · [本轮逐方向得分](../methods/cts/by_direction.csv) · [模块的论文来源](../methods/cts/README.md)
+
+下表保留第一阶段的结果。
+
 [首页](../README.md) · [指标和基线](formulas.md) · [复算方法](../VERIFICATION.md) · [消融实验](ablations.md) · [完整探索记录](exploration/README.md)
 
 | 设置 | 组合 1 | 组合 2 | 组合 3 | 组合 4 | 图表 |

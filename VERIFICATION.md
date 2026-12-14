@@ -69,3 +69,11 @@ python methods/catalog/check.py
 在仓库根目录运行 `python -B methods/prs/check.py`，只需 Python 标准库。校验[逐方向与种子评分](methods/prs/scores.csv)、[汇总](methods/prs/summary.csv)和[实现节选](methods/prs/implementation.md)的 SHA-256，按[原 48 折](protocol/folds.csv)核对各设置、目标与种子。另与历史结果逐一比较复用的 288 条原版记录，复算 2,304 条记录的均分、相对原版分差、改善方向计数、12 个单开关对照和 3 个平均边际变化。
 
 [本轮说明](methods/prs/README.md)与[原 234 项](methods/catalog/README.md)分开统计。脚本从保存的分数复算汇总，不能替代从原始细胞重训，也未从逐基因向量重算七项分数。
+
+<a id="cts"></a>
+
+## CellFMPT、Tune001 与 S 组合消融
+
+在仓库根目录运行 `python -B methods/cts/check.py`。脚本仅用 Python 标准库。依据[划分表](protocol/folds.csv)核对 2,592 条[逐次评分](methods/cts/scores.csv)，与第一阶段和 P、R、S 归档交叉核验 1,440 条既有评分，重新汇总四项指标、配对增量与改善方向数，并核查[训练选点](methods/cts/curves.md)。本轮有 4 × 48 × 6 = 1,152 条组合评分。脚本从单次分数复算汇总，未包括重新训练和从逐基因预测重算分数。
+
+[论文来源与设计](methods/cts/README.md) · [测试结果](methods/cts/results.md) · [逐阶段曲线](methods/cts/curves.md)
