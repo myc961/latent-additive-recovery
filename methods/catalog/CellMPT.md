@@ -11,6 +11,7 @@
 | 改动位置与计算 | 仅用对照、三种双靶和三靶的训练细胞，各减去同批同组均值。取前 8 个主成分，分别校准投影 Π 及其正交补。 |
 | 计算式或目标 | ŷ = ΠDw₁ + (I−Π)Dw₂，D 为逐批候选矩阵 |
 | 训练、校准与选点 | 两个空间分别最小化可见单靶验证 MSE，每套权重非负、和为 1，跨批次与代理共享。 |
+| [文献来源](../origins.md) | 🟧 本轮新增 · PCA 综述、非负堆叠回归 |
 | 灵感与出处 | 投影思路见 [Jolliffe 与 Cadima 的 PCA 综述（2016）](https://pmc.ncbi.nlm.nih.gov/articles/PMC4792409/)。借鉴 [Breiman 的非负组合回归（1996）](https://statistics.berkeley.edu/sites/default/files/tech-reports/367.pdf)。固定验证集与权重和为 1 是本项目的约束。 |
 | 设计性质 | 主干消融，去除神经候选。 |
 

@@ -11,6 +11,7 @@
 | 改动位置与计算 | B 的逐基因偏差取各批次和可见单靶训练残差均值。每折每种子拟合一组跨基因、批次和单靶共享的非负权重。 |
 | 计算式或目标 | ŷ = wF·F + wB·B + wS·S，Σw = 1 |
 | 训练、校准与选点 | 最小化单靶验证效应 MSE，枚举活跃权重集合求解。选主干和拟合权重共用验证集，没有新增训练轮次。 |
+| [文献来源](../origins.md) | 🟧 本轮新增 · 非负堆叠回归 |
 | 灵感与出处 | [Breiman · Stacked regressions（1996）](https://statistics.berkeley.edu/sites/default/files/tech-reports/367.pdf) 的非负组合思路，权重和约束为项目设计。 |
 | 设计性质 | 全测三路组合 |
 

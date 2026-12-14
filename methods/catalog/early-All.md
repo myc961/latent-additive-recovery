@@ -11,6 +11,7 @@
 | 改动位置与计算 | 在细胞支路增加标签调制，再与两条组合支路的修正相加。All 只指本轮三个开关。 |
 | 计算式或目标 | h = z ⊙ (1 + tanh γ) + β + u + R + G |
 | 训练、校准与选点 | 按细胞平均重建平方误差，每轮按验证重建 MSE 最低选点。 |
+| [文献来源](../origins.md) | 🟦 上周沿用 · 18 Set Transformer<br>🟧 本轮新增 · AttentionPert、FiLM |
 | 灵感与出处 | [AttentionPert（2024）](https://pmc.ncbi.nlm.nih.gov/articles/PMC11211811/)、[Set Transformer（2019）](https://proceedings.mlr.press/v97/lee19d.html)、[FiLM（2017，预印本）](https://arxiv.org/abs/1709.07871) |
 | 设计性质 | 三模块组合 |
 

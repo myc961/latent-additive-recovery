@@ -11,6 +11,7 @@
 | 改动位置与计算 | 用微调选点相对初始权重的预测增量修正 F。B 为 F 加上可见训练单靶的逐基因平均残差。在可见单靶验证集重新拟合每折的组合权重。 |
 | 计算式或目标 | ŷ = wF·F + wB·B + wM·M + wP·P + wT·T，全测另加 wS·S |
 | 训练、校准与选点 | 等权训练条件均值 MSE。指数滑动平均系数为 0.9。在 0 至 40 步中按等权验证 MSE 最低选点。随后按可见单靶验证 MSE 求凸组合。 |
+| [文献来源](../origins.md) | 🟧 本轮新增 · OCCAM、参数指数移动平均、非负堆叠回归 |
 | 灵感与出处 | 群体监督借鉴 [OCCAM（2026，预印本）](https://arxiv.org/html/2611.21959v1) 的思路，均方误差由本项目设定。参数平均参考 [Morales-Brotons 等（2024）](https://openreview.net/pdf?id=2M9CUnYnBA)。借鉴 [Breiman 的非负组合回归（1996）](https://statistics.berkeley.edu/sites/default/files/tech-reports/367.pdf)。固定验证集与权重和为 1 是本项目的约束。 |
 | 设计性质 | 微调与校准组合，对照使用相同候选的未微调主干。 |
 

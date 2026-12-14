@@ -11,6 +11,7 @@
 | 改动位置与计算 | 全测剔除同靶同基因记录，按距离平方的负指数归一化加权。直接借用邻居的训练残差。 |
 | 计算式或目标 | ŷ = F + Σᵢ wᵢrᵢ，wᵢ ∝ exp(−dᵢ²) |
 | 训练、校准与选点 | 固定检索规则，无新增参数或验证选点。 |
+| [文献来源](../origins.md) | 🟦 上周沿用 · 08 TabR |
 | 灵感与出处 | [TabR（2024）](https://proceedings.iclr.cc/paper_files/paper/2024/hash/4ef594af0d9a519db8fb292452c461fa-Abstract-Conference.html) 的检索思路，距离规则为项目设计 |
 | 设计性质 | 近邻残差校正 |
 

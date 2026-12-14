@@ -1,14 +1,18 @@
 # CellFMPT、Tune001 和 S 的论文依据与设计
 
+🟦 **上周沿用**（编号对应上周 31 篇）　🟧 **本轮新增**（该清单外的依据）　双标表示两类都有。公共主干只在原版标一次。[来源对照表](../origins.md) · [强化学习与预训练](../origins.md#training)
+
+三项均使用 🟦 11 LatentAdditive 主干。下表标记改动本身的依据，组合按各自开启的分支查阅。
+
 [项目首页](../../README.md) · [组合消融与四项指标](results.md) · [训练与验证曲线](curves.md) · [复算说明](../../VERIFICATION.md#cts) · [历史配置索引](../catalog/README.md)
 
 **恢复单靶 A 时，组合差分、神经网络预测和其他单靶的误差各能提供什么信息？** 三项改动分别处理预测融合、训练目标和残差分解。下文区分原论文中的方法、首次设计时借鉴的思想、项目内的实现和后续发现的相关工作。C、T、S 是本项目配置的简写，均从 [PerturBench 的 Latent Additive 基线](https://arxiv.org/html/2408.10609v2)的[三靶适配版](../Base.md)出发。
 
 | 配置 | 设计时参考的外部工作 | 直接承接的项目配置 | 本项目检验的问题 |
 | --- | --- | --- | --- |
-| [C · CellFMPT](#cellfmpt) | PCA 与非负堆叠回归 | [FMPT](../catalog/FMPT.md) | 组内波动大的方向，是否需要不同的组合权重？ |
-| [T · Tune001](#tune001) | OCCAM 的效应监督与非负堆叠回归 | [Mean00](../catalog/Mean00.md) 和 [FBMPT](../catalog/FBMPT.md) | 用群体均值微调主干后，再校准能否改善单靶效应预测？ |
-| [S · 共享与特异分支](#shared) | LoRA 对早期低维映射的间接启发 | [Dual111](../catalog/Dual111.md) | 能否把同批共同偏移与三个靶点之间的差异分开估计？ |
+| [C · CellFMPT](#cellfmpt) | 🟧 本轮新增 · PCA 与非负堆叠回归 | [FMPT](../catalog/FMPT.md) | 组内波动大的方向，是否需要不同的组合权重？ |
+| [T · Tune001](#tune001) | 🟧 本轮新增 · OCCAM 的效应监督与非负堆叠回归 | [Mean00](../catalog/Mean00.md) 和 [FBMPT](../catalog/FBMPT.md) | 用群体均值微调主干后，再校准能否改善单靶效应预测？ |
+| [S · 共享与特异分支](#shared) | 🟧 间接启发 · LoRA 对早期低维映射的间接启发 | [Dual111](../catalog/Dual111.md) | 能否把同批共同偏移与三个靶点之间的差异分开估计？ |
 
 以 A 为例，训练中可以看见 AB、AC、BC、ABC。零测时，模型可从组合得知 A 的身份，但目标 A 的单靶实测值不进入训练或验证。全测时，训练、验证和测试分别使用各自的细胞。[数据划分和各组细胞数](../../protocol/README.md)
 

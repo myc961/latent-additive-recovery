@@ -1,5 +1,7 @@
 # Base · LatentAdditive 任务适配
 
+🟦 **上周沿用** · [上周第 11 项](https://github.com/myc961/triplet-single-target-recovery-31/blob/242a016964e19dfebd79205663b4f61af85b877a/learning-curves/methods/LatentAdditive.md)，PerturBench 的 LatentAdditive。[查看来源对照](origins.md)
+
 [方法索引](README.md) · [预测图](../gallery/README.md) · [训练曲线](../learning-curves/README.md)
 
 ## 从输入到单靶效应

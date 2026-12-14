@@ -1,14 +1,16 @@
 # 零剂量校正 · 3 项
 
+🟦 **上周沿用**（编号对应上周 31 篇）　🟧 **本轮新增**（该清单外的依据）　双标表示两类都有。公共主干只在原版标一次。[来源对照表](../origins.md) · [强化学习与预训练](../origins.md#training)
+
 [全部配置](README.md) · [模块关系表](../modules.md) · [指标定义](../../results/formulas.md)
 
 对照输入仍有预测偏移时，应该扣除多少？ 主表 · 6 个种子。点配置名查看模块来源、改动、公式、损失和配对分差。
 
 | 配置 | 实际模块与开关 | 对应比较 |
 | --- | --- | --- |
-| [PairGlobal](PairGlobal.md) | 同批训练对照输入单靶和零剂量两次。各批次共享一个比例。 | [PairOne](PairOne.md) |
-| [PairBatch](PairBatch.md) | 同批训练对照输入单靶和零剂量两次。每个捕获批次单独估计比例。 | [PairGlobal](PairGlobal.md) |
-| [PairOne](PairOne.md) | 同批训练对照输入单靶和零剂量两次。全部扣除零剂量偏移。 | [LatentAdditive (Base)](Base.md) |
+| [PairGlobal](PairGlobal.md) 项目设计 | 同批训练对照输入单靶和零剂量两次。各批次共享一个比例。 | [PairOne](PairOne.md) |
+| [PairBatch](PairBatch.md) 项目设计 | 同批训练对照输入单靶和零剂量两次。每个捕获批次单独估计比例。 | [PairGlobal](PairGlobal.md) |
+| [PairOne](PairOne.md) 项目设计 | 同批训练对照输入单靶和零剂量两次。全部扣除零剂量偏移。 | [LatentAdditive (Base)](Base.md) |
 
 ## 平均 ATE-Pearson ↑
 
@@ -16,6 +18,6 @@
 
 | 配置 | GSE90063 · 零测 | GSE90063 · 全测 | GSE211862 · 零测 | GSE211862 · 全测 | 四项均分 | Δ 原版 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| [PairGlobal](PairGlobal.md) | 0.673399 | 0.625221 | 0.651334 | 0.805512 | 0.688866 | +0.000746 |
-| [PairBatch](PairBatch.md) | 0.672746 | 0.624817 | 0.651334 | 0.805512 | 0.688602 | +0.000482 |
-| [PairOne](PairOne.md) | 0.309002 | 0.263490 | 0.651741 | 0.778482 | 0.500679 | −0.187442 |
+| [PairGlobal](PairGlobal.md) 项目设计 | 0.673399 | 0.625221 | 0.651334 | 0.805512 | 0.688866 | +0.000746 |
+| [PairBatch](PairBatch.md) 项目设计 | 0.672746 | 0.624817 | 0.651334 | 0.805512 | 0.688602 | +0.000482 |
+| [PairOne](PairOne.md) 项目设计 | 0.309002 | 0.263490 | 0.651741 | 0.778482 | 0.500679 | −0.187442 |

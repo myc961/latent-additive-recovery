@@ -11,6 +11,7 @@
 | 改动位置与计算 | 图中相差一靶的条件连边。按当前主干 F 重建候选，含 F、单靶残差校正、全测单靶均值、双靶和三靶差分及其残差校正、两种背景均值。零测以其余单靶作代理。全测按批次将单靶训练细胞分半，互换输入和监督。各基因共享同一组比例。 |
 | 计算式或目标 | 预测 = Σ 候选值 × softmax(全局分数)，初始 F 权重为 0.5 |
 | 训练、校准与选点 | 主干用细胞重建。门控用混合后预测的标准化 MSE 加 0.2 × (1−Pearson)。Adam 最多 100 步，耐心 15 步，按跨批平均的可见单靶验证 MSE 选最低点，含第 0 步。 |
+| [文献来源](../origins.md) | 🟦 上周沿用 · 05 CHAT-GNN<br>🟧 本轮新增 · Noise2Noise、OCCAM、局部专家混合 |
 | 灵感与出处 | [局部专家混合（1991）](https://www.cs.toronto.edu/~hinton/absps/jjnh91.pdf) 启发候选加权，[Noise2Noise（2018）](https://proceedings.mlr.press/v80/lehtinen18a.html) 启发分半监督。[CHAT-GNN（ICDM 2024）](https://ieeexplore.ieee.org/document/10884168) [公式 6（2025 年预印本）](https://arxiv.org/html/2503.00578v1) 启发逐通道图传播。[OCCAM（2026，预印本）](https://arxiv.org/html/2611.21959v1) 启发效应监督，本项目另定损失。 |
 | 设计性质 | 跨主干组合，固定门控和候选种类，比较替换主干的影响。 |
 

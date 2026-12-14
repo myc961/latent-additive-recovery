@@ -1,0 +1,235 @@
+配置 ID,类别,实验范围,来源标记,上周沿用的论文及原编号,本轮新增依据,说明,配置页（相对本目录）
+Base,主干与校正,六种子主表,上周沿用,11 PerturBench LatentAdditive,,公共主干，其他行省略,Base.md
+Pool11100,预测等权集成,六种子主表,两类都有,03 TabINR、05 CHAT-GNN,OCCAM、方差收缩、逆方差加权指南,成员依据 · CHAT-GNN_INR ＋ Effect_INR ＋ PrecisionShrink,Pool11100.md
+Pool11110,预测等权集成,六种子主表,两类都有,03 TabINR、05 CHAT-GNN,OCCAM、岭回归、方差收缩、逆方差加权指南,成员依据 · CHAT-GNN_INR ＋ Effect_INR ＋ PrecisionShrink ＋ PrecisionRidge,Pool11110.md
+Pool11101,预测等权集成,六种子主表,两类都有,03 TabINR、05 CHAT-GNN,Noise2Noise、OCCAM、局部专家混合、方差收缩、逆方差加权指南,成员依据 · CHAT-GNN_INR ＋ Effect_INR ＋ PrecisionShrink ＋ Gate1111,Pool11101.md
+Pool10100,预测等权集成,六种子主表,两类都有,03 TabINR、05 CHAT-GNN,方差收缩、逆方差加权指南,成员依据 · CHAT-GNN_INR ＋ PrecisionShrink,Pool10100.md
+Pool01100,预测等权集成,六种子主表,两类都有,03 TabINR,OCCAM、方差收缩、逆方差加权指南,成员依据 · Effect_INR ＋ PrecisionShrink,Pool01100.md
+Cal101,单主干校准,六种子主表,两类都有,05 CHAT-GNN,非负堆叠回归,按配置页的文献依据与消融关系归类,Cal101.md
+Tune001,微调后单主干校准,六种子主表,本轮新增,,OCCAM、非负堆叠回归,按配置页的文献依据与消融关系归类,Tune001.md
+Pool11111,预测等权集成,六种子主表,两类都有,03 TabINR、05 CHAT-GNN,Noise2Noise、OCCAM、局部专家混合、岭回归、方差收缩、逆方差加权指南,成员依据 · CHAT-GNN_INR ＋ Effect_INR ＋ PrecisionShrink ＋ PrecisionRidge ＋ Gate1111,Pool11111.md
+Pool11010,预测等权集成,六种子主表,两类都有,03 TabINR、05 CHAT-GNN,OCCAM、岭回归,成员依据 · CHAT-GNN_INR ＋ Effect_INR ＋ PrecisionRidge,Pool11010.md
+Tune101,微调后单主干校准,六种子主表,本轮新增,,OCCAM、非负堆叠回归,按配置页的文献依据与消融关系归类,Tune101.md
+Tune111,微调后单主干校准,六种子主表,本轮新增,,OCCAM、参数指数移动平均、非负堆叠回归,按配置页的文献依据与消融关系归类,Tune111.md
+Tune011,微调后单主干校准,六种子主表,本轮新增,,OCCAM、参数指数移动平均、非负堆叠回归,按配置页的文献依据与消融关系归类,Tune011.md
+Pool10110,预测等权集成,六种子主表,两类都有,03 TabINR、05 CHAT-GNN,岭回归、方差收缩、逆方差加权指南,成员依据 · CHAT-GNN_INR ＋ PrecisionShrink ＋ PrecisionRidge,Pool10110.md
+Obj110,校准目标,六种子主表,本轮新增,,非负堆叠回归,按配置页的文献依据与消融关系归类,Obj110.md
+Pool11001,预测等权集成,六种子主表,两类都有,03 TabINR、05 CHAT-GNN,Noise2Noise、OCCAM、局部专家混合,成员依据 · CHAT-GNN_INR ＋ Effect_INR ＋ Gate1111,Pool11001.md
+Pool01110,预测等权集成,六种子主表,两类都有,03 TabINR,OCCAM、岭回归、方差收缩、逆方差加权指南,成员依据 · Effect_INR ＋ PrecisionShrink ＋ PrecisionRidge,Pool01110.md
+Pool10101,预测等权集成,六种子主表,两类都有,03 TabINR、05 CHAT-GNN,Noise2Noise、OCCAM、局部专家混合、方差收缩、逆方差加权指南,成员依据 · CHAT-GNN_INR ＋ PrecisionShrink ＋ Gate1111,Pool10101.md
+FBMPT,主干对照,六种子主表,本轮新增,,非负堆叠回归,按配置页的文献依据与消融关系归类,FBMPT.md
+Cal011,单主干校准,六种子主表,本轮新增,,OCCAM、非负堆叠回归,按配置页的文献依据与消融关系归类,Cal011.md
+Cal111,单主干校准,六种子主表,两类都有,05 CHAT-GNN,OCCAM、非负堆叠回归,按配置页的文献依据与消融关系归类,Cal111.md
+Pool01101,预测等权集成,六种子主表,两类都有,03 TabINR,Noise2Noise、OCCAM、局部专家混合、方差收缩、逆方差加权指南,成员依据 · Effect_INR ＋ PrecisionShrink ＋ Gate1111,Pool01101.md
+Pool11011,预测等权集成,六种子主表,两类都有,03 TabINR、05 CHAT-GNN,Noise2Noise、OCCAM、局部专家混合、岭回归,成员依据 · CHAT-GNN_INR ＋ Effect_INR ＋ PrecisionRidge ＋ Gate1111,Pool11011.md
+Equal,差分校正,六种子主表,本轮新增,,非负堆叠回归,按配置页的文献依据与消融关系归类,Equal.md
+EqualShrink,差分校正,六种子主表,本轮新增,,方差收缩、逆方差加权指南,按配置页的文献依据与消融关系归类,EqualShrink.md
+Precision,差分校正,六种子主表,本轮新增,,方差收缩、逆方差加权指南,按配置页的文献依据与消融关系归类,Precision.md
+PrecisionShrink,差分校正,六种子主表,本轮新增,,方差收缩、逆方差加权指南,按配置页的文献依据与消融关系归类,PrecisionShrink.md
+Obj111,校准目标,六种子主表,本轮新增,,非负堆叠回归,按配置页的文献依据与消融关系归类,Obj111.md
+Mix,验证集组合,六种子主表,本轮新增,,非负堆叠回归,按配置页的文献依据与消融关系归类,Mix.md
+Obj101,校准目标,六种子主表,本轮新增,,非负堆叠回归,按配置页的文献依据与消融关系归类,Obj101.md
+Pool10111,预测等权集成,六种子主表,两类都有,03 TabINR、05 CHAT-GNN,Noise2Noise、OCCAM、局部专家混合、岭回归、方差收缩、逆方差加权指南,成员依据 · CHAT-GNN_INR ＋ PrecisionShrink ＋ PrecisionRidge ＋ Gate1111,Pool10111.md
+Pool11000,预测等权集成,六种子主表,两类都有,03 TabINR、05 CHAT-GNN,OCCAM,成员依据 · CHAT-GNN_INR ＋ Effect_INR,Pool11000.md
+Pool01111,预测等权集成,六种子主表,两类都有,03 TabINR,Noise2Noise、OCCAM、局部专家混合、岭回归、方差收缩、逆方差加权指南,成员依据 · Effect_INR ＋ PrecisionShrink ＋ PrecisionRidge ＋ Gate1111,Pool01111.md
+Pool10010,预测等权集成,六种子主表,两类都有,03 TabINR、05 CHAT-GNN,岭回归,成员依据 · CHAT-GNN_INR ＋ PrecisionRidge,Pool10010.md
+Pool01010,预测等权集成,六种子主表,两类都有,03 TabINR,OCCAM、岭回归,成员依据 · Effect_INR ＋ PrecisionRidge,Pool01010.md
+Pool10001,预测等权集成,六种子主表,两类都有,03 TabINR、05 CHAT-GNN,Noise2Noise、OCCAM、局部专家混合,成员依据 · CHAT-GNN_INR ＋ Gate1111,Pool10001.md
+SumABC,预测组合,六种子主表,本轮新增,,LoRA、PCA 综述,LoRA 仅为低维映射启发,SumABC.md
+Pool01001,预测等权集成,六种子主表,两类都有,03 TabINR,Noise2Noise、OCCAM、局部专家混合,成员依据 · Effect_INR ＋ Gate1111,Pool01001.md
+Anchor,差分校正,六种子主表,本轮新增,,非负堆叠回归,按配置页的文献依据与消融关系归类,Anchor.md
+Mix_FBPT,验证集组合,六种子主表,本轮新增,,非负堆叠回归,按配置页的文献依据与消融关系归类,Mix_FBPT.md
+Pool10011,预测等权集成,六种子主表,两类都有,03 TabINR、05 CHAT-GNN,Noise2Noise、OCCAM、局部专家混合、岭回归,成员依据 · CHAT-GNN_INR ＋ PrecisionRidge ＋ Gate1111,Pool10011.md
+Mix_FBP,验证集组合,六种子主表,本轮新增,,非负堆叠回归,按配置页的文献依据与消融关系归类,Mix_FBP.md
+Pool01011,预测等权集成,六种子主表,两类都有,03 TabINR,Noise2Noise、OCCAM、局部专家混合、岭回归,成员依据 · Effect_INR ＋ PrecisionRidge ＋ Gate1111,Pool01011.md
+Pool00110,预测等权集成,六种子主表,本轮新增,,岭回归、方差收缩、逆方差加权指南,成员依据 · PrecisionShrink ＋ PrecisionRidge,Pool00110.md
+SumBC,预测组合,六种子主表,本轮新增,,LoRA、PCA 综述,LoRA 仅为低维映射启发,SumBC.md
+SumAB,预测组合,六种子主表,本轮新增,,PCA 综述,按配置页的文献依据与消融关系归类,SumAB.md
+ValChoice,验证选型,六种子主表,本轮新增,,局部专家混合,按配置页的文献依据与消融关系归类,ValChoice.md
+Mix_FBT,验证集组合,六种子主表,本轮新增,,非负堆叠回归,按配置页的文献依据与消融关系归类,Mix_FBT.md
+Pool00101,预测等权集成,六种子主表,本轮新增,,Noise2Noise、OCCAM、局部专家混合、方差收缩、逆方差加权指南,成员依据 · PrecisionShrink ＋ Gate1111,Pool00101.md
+LeaveBias,内层校准,六种子主表,本轮新增,,非负堆叠回归,按配置页的文献依据与消融关系归类,LeaveBias.md
+ScaledBias:Effect,偏差校正,六种子主表,本轮新增,,OCCAM,按配置页的文献依据与消融关系归类,ScaledBias-Effect.md
+ScaledBias:CHAT-GNN,偏差校正,六种子主表,上周沿用,05 CHAT-GNN,,按配置页的文献依据与消融关系归类,ScaledBias-CHAT-GNN.md
+ScaledBias:CHAT-GNN_Effect,偏差校正,六种子主表,两类都有,05 CHAT-GNN,OCCAM,按配置页的文献依据与消融关系归类,ScaledBias-CHAT-GNN_Effect.md
+ScaledBias:Base,偏差校正,六种子主表,项目设计,,,项目内对照或计算规则,ScaledBias-Base.md
+Pool00111,预测等权集成,六种子主表,本轮新增,,Noise2Noise、OCCAM、局部专家混合、岭回归、方差收缩、逆方差加权指南,成员依据 · PrecisionShrink ＋ PrecisionRidge ＋ Gate1111,Pool00111.md
+Sub11,条件间变异,六种子主表,本轮新增,,PCA 综述,按配置页的文献依据与消融关系归类,Sub11.md
+Bias:Base,偏差校正,六种子主表,项目设计,,,项目内对照或计算规则,Bias-Base.md
+Gate0111,门控消融,六种子主表,本轮新增,,Noise2Noise、OCCAM、局部专家混合,按配置页的文献依据与消融关系归类,Gate0111.md
+Gate0110,门控消融,六种子主表,本轮新增,,Noise2Noise、局部专家混合,按配置页的文献依据与消融关系归类,Gate0110.md
+Tune000,微调后单主干校准,六种子主表,本轮新增,,OCCAM、非负堆叠回归,按配置页的文献依据与消融关系归类,Tune000.md
+Tune010,微调后单主干校准,六种子主表,本轮新增,,OCCAM、参数指数移动平均、非负堆叠回归,按配置页的文献依据与消融关系归类,Tune010.md
+Bias:CHAT-GNN,偏差校正,六种子主表,上周沿用,05 CHAT-GNN,,按配置页的文献依据与消融关系归类,Bias-CHAT-GNN.md
+Bias:Effect,偏差校正,六种子主表,本轮新增,,OCCAM,按配置页的文献依据与消融关系归类,Bias-Effect.md
+Bias:CHAT-GNN_Effect,偏差校正,六种子主表,两类都有,05 CHAT-GNN,OCCAM,按配置页的文献依据与消融关系归类,Bias-CHAT-GNN_Effect.md
+CHAT-GNN_Weighted_INR,图机制对照,六种子主表,上周沿用,03 TabINR、05 CHAT-GNN,,按配置页的文献依据与消融关系归类,CHAT-GNN_Weighted_INR.md
+InnerMix,内层校准,六种子主表,本轮新增,,非负堆叠回归,按配置页的文献依据与消融关系归类,InnerMix.md
+CHAT-GNN_INR,主干与校正,六种子主表,上周沿用,03 TabINR、05 CHAT-GNN,,按配置页的文献依据与消融关系归类,CHAT-GNN_INR.md
+Effect_INR,主干与校正,六种子主表,两类都有,03 TabINR,OCCAM,按配置页的文献依据与消融关系归类,Effect_INR.md
+Gate0000,门控消融,六种子主表,本轮新增,,Noise2Noise、局部专家混合,按配置页的文献依据与消融关系归类,Gate0000.md
+CHAT-GNN_Rewired_INR,图机制对照,六种子主表,上周沿用,03 TabINR、05 CHAT-GNN,,按配置页的文献依据与消融关系归类,CHAT-GNN_Rewired_INR.md
+Gate0001,门控消融,六种子主表,本轮新增,,Noise2Noise、OCCAM、局部专家混合,按配置页的文献依据与消融关系归类,Gate0001.md
+CHAT-GNN_Effect_INR,主干与校正,六种子主表,两类都有,03 TabINR、05 CHAT-GNN,OCCAM,按配置页的文献依据与消融关系归类,CHAT-GNN_Effect_INR.md
+Gate0010,门控消融,六种子主表,本轮新增,,Noise2Noise、局部专家混合,按配置页的文献依据与消融关系归类,Gate0010.md
+Gate0011,门控消融,六种子主表,本轮新增,,Noise2Noise、OCCAM、局部专家混合,按配置页的文献依据与消融关系归类,Gate0011.md
+INR,主干与校正,六种子主表,上周沿用,03 TabINR,,按配置页的文献依据与消融关系归类,INR.md
+WeightedIntercept,残差回归,六种子主表,项目设计,,,项目内对照或计算规则,WeightedIntercept.md
+MeanBC,预测组合,六种子主表,本轮新增,,LoRA、PCA 综述,LoRA 仅为低维映射启发,MeanBC.md
+CellFMPT,条件内变异,六种子主表,本轮新增,,PCA 综述、非负堆叠回归,按配置页的文献依据与消融关系归类,CellFMPT.md
+PrecisionRidge,残差回归,六种子主表,本轮新增,,岭回归,分类页记录岭惩罚，残差回归规则为项目设计,PrecisionRidge.md
+Tune110,微调后单主干校准,六种子主表,本轮新增,,OCCAM、参数指数移动平均、非负堆叠回归,按配置页的文献依据与消融关系归类,Tune110.md
+CellFMP,条件内变异,六种子主表,本轮新增,,PCA 综述、非负堆叠回归,按配置页的文献依据与消融关系归类,CellFMP.md
+Tune100,微调后单主干校准,六种子主表,本轮新增,,OCCAM、非负堆叠回归,按配置页的文献依据与消融关系归类,Tune100.md
+Pool00011,预测等权集成,六种子主表,本轮新增,,Noise2Noise、OCCAM、局部专家混合、岭回归,成员依据 · PrecisionRidge ＋ Gate1111,Pool00011.md
+Gate0101,门控消融,六种子主表,本轮新增,,Noise2Noise、OCCAM、局部专家混合,按配置页的文献依据与消融关系归类,Gate0101.md
+CellFM,条件内变异,六种子主表,本轮新增,,PCA 综述、非负堆叠回归,按配置页的文献依据与消融关系归类,CellFM.md
+CHAT-GNN_Self_INR,图机制对照,六种子主表,上周沿用,03 TabINR、05 CHAT-GNN,,按配置页的文献依据与消融关系归类,CHAT-GNN_Self_INR.md
+Cal100,单主干校准,六种子主表,两类都有,05 CHAT-GNN,非负堆叠回归,按配置页的文献依据与消融关系归类,Cal100.md
+Gate0100,门控消融,六种子主表,本轮新增,,Noise2Noise、局部专家混合,按配置页的文献依据与消融关系归类,Gate0100.md
+MeanAB,预测组合,六种子主表,本轮新增,,PCA 综述,按配置页的文献依据与消融关系归类,MeanAB.md
+Obj010,校准目标,六种子主表,本轮新增,,非负堆叠回归,按配置页的文献依据与消融关系归类,Obj010.md
+FMPT,主干对照,六种子主表,本轮新增,,非负堆叠回归,按配置页的文献依据与消融关系归类,FMPT.md
+Cal010,单主干校准,六种子主表,本轮新增,,OCCAM、非负堆叠回归,按配置页的文献依据与消融关系归类,Cal010.md
+MeanABC,预测组合,六种子主表,本轮新增,,LoRA、PCA 综述,LoRA 仅为低维映射启发,MeanABC.md
+SwapFMPT,条件内变异,六种子主表,本轮新增,,PCA 综述、非负堆叠回归,按配置页的文献依据与消融关系归类,SwapFMPT.md
+Cross0111,跨主干门控,六种子主表,本轮新增,,Noise2Noise、OCCAM、局部专家混合,按配置页的文献依据与消融关系归类,Cross0111.md
+Cal110,单主干校准,六种子主表,两类都有,05 CHAT-GNN,OCCAM、非负堆叠回归,按配置页的文献依据与消融关系归类,Cal110.md
+Cross0110,跨主干门控,六种子主表,本轮新增,,Noise2Noise、OCCAM、局部专家混合,按配置页的文献依据与消融关系归类,Cross0110.md
+Gate1011,门控消融,六种子主表,本轮新增,,Noise2Noise、OCCAM、局部专家混合,按配置页的文献依据与消融关系归类,Gate1011.md
+Cross1011,跨主干门控,六种子主表,两类都有,05 CHAT-GNN,Noise2Noise、OCCAM、局部专家混合,按配置页的文献依据与消融关系归类,Cross1011.md
+Obj001,校准目标,六种子主表,本轮新增,,非负堆叠回归,按配置页的文献依据与消融关系归类,Obj001.md
+Obj011,校准目标,六种子主表,本轮新增,,非负堆叠回归,按配置页的文献依据与消融关系归类,Obj011.md
+OneFMP,条件内变异,六种子主表,本轮新增,,非负堆叠回归,按配置页的文献依据与消融关系归类,OneFMP.md
+Cross1010,跨主干门控,六种子主表,两类都有,05 CHAT-GNN,Noise2Noise、局部专家混合,按配置页的文献依据与消融关系归类,Cross1010.md
+Gate1010,门控消融,六种子主表,本轮新增,,Noise2Noise、局部专家混合,按配置页的文献依据与消融关系归类,Gate1010.md
+Gate1111,门控消融,六种子主表,本轮新增,,Noise2Noise、OCCAM、局部专家混合,按配置页的文献依据与消融关系归类,Gate1111.md
+SwapFMP,条件内变异,六种子主表,本轮新增,,PCA 综述、非负堆叠回归,按配置页的文献依据与消融关系归类,SwapFMP.md
+Cross1111,跨主干门控,六种子主表,两类都有,05 CHAT-GNN,Noise2Noise、OCCAM、局部专家混合,按配置页的文献依据与消融关系归类,Cross1111.md
+Mean01,群体微调,六种子主表,本轮新增,,OCCAM、参数指数移动平均,按配置页的文献依据与消融关系归类,Mean01.md
+Mean00,群体微调,六种子主表,本轮新增,,OCCAM,按配置页的文献依据与消融关系归类,Mean00.md
+Cross1110,跨主干门控,六种子主表,两类都有,05 CHAT-GNN,Noise2Noise、OCCAM、局部专家混合,按配置页的文献依据与消融关系归类,Cross1110.md
+Gate1110,门控消融,六种子主表,本轮新增,,Noise2Noise、局部专家混合,按配置页的文献依据与消融关系归类,Gate1110.md
+OneFM,条件内变异,六种子主表,本轮新增,,非负堆叠回归,按配置页的文献依据与消融关系归类,OneFM.md
+SumAC,预测组合,六种子主表,本轮新增,,LoRA,LoRA 仅为低维映射启发,SumAC.md
+SwapFM,条件内变异,六种子主表,本轮新增,,PCA 综述、非负堆叠回归,按配置页的文献依据与消融关系归类,SwapFM.md
+Dual111,双分支网络,六种子主表,本轮新增,,LoRA,LoRA 仅为低维映射启发,Dual111.md
+Adapter101,解码器低秩适配,六种子主表,本轮新增,,LoRA,按配置页的文献依据与消融关系归类,Adapter101.md
+Cross0101,跨主干门控,六种子主表,本轮新增,,Noise2Noise、OCCAM、局部专家混合,按配置页的文献依据与消融关系归类,Cross0101.md
+Cross0100,跨主干门控,六种子主表,本轮新增,,Noise2Noise、OCCAM、局部专家混合,按配置页的文献依据与消融关系归类,Cross0100.md
+Adapter100,解码器低秩适配,六种子主表,本轮新增,,LoRA,按配置页的文献依据与消融关系归类,Adapter100.md
+Batch110,跨批次残差,六种子主表,本轮新增,,Stan 分组建模案例,按配置页的文献依据与消融关系归类,Batch110.md
+Batch010,跨批次残差,六种子主表,本轮新增,,Stan 分组建模案例,按配置页的文献依据与消融关系归类,Batch010.md
+Adapter110,解码器低秩适配,六种子主表,本轮新增,,LoRA,按配置页的文献依据与消融关系归类,Adapter110.md
+Adapter111,解码器低秩适配,六种子主表,本轮新增,,LoRA,按配置页的文献依据与消融关系归类,Adapter111.md
+Dual101,双分支网络,六种子主表,本轮新增,,LoRA,LoRA 仅为低维映射启发,Dual101.md
+Adapter011,解码器低秩适配,六种子主表,本轮新增,,LoRA,按配置页的文献依据与消融关系归类,Adapter011.md
+Adapter010,解码器低秩适配,六种子主表,本轮新增,,LoRA,按配置页的文献依据与消融关系归类,Adapter010.md
+Gate1101,门控消融,六种子主表,本轮新增,,Noise2Noise、OCCAM、局部专家混合,按配置页的文献依据与消融关系归类,Gate1101.md
+Adapter000,解码器低秩适配,六种子主表,本轮新增,,LoRA,按配置页的文献依据与消融关系归类,Adapter000.md
+Batch000,跨批次残差,六种子主表,本轮新增,,Stan 分组建模案例,按配置页的文献依据与消融关系归类,Batch000.md
+Cross1001,跨主干门控,六种子主表,两类都有,05 CHAT-GNN,Noise2Noise、OCCAM、局部专家混合,按配置页的文献依据与消融关系归类,Cross1001.md
+Cross1101,跨主干门控,六种子主表,两类都有,05 CHAT-GNN,Noise2Noise、OCCAM、局部专家混合,按配置页的文献依据与消融关系归类,Cross1101.md
+Gate1100,门控消融,六种子主表,本轮新增,,Noise2Noise、局部专家混合,按配置页的文献依据与消融关系归类,Gate1100.md
+Dual110,双分支网络,六种子主表,本轮新增,,LoRA,LoRA 仅为低维映射启发,Dual110.md
+Cross1000,跨主干门控,六种子主表,两类都有,05 CHAT-GNN,Noise2Noise、局部专家混合,按配置页的文献依据与消融关系归类,Cross1000.md
+Adapter001,解码器低秩适配,六种子主表,本轮新增,,LoRA,按配置页的文献依据与消融关系归类,Adapter001.md
+Set111,条件集合,六种子主表,两类都有,18 Set Transformer,Deep Sets、缩放点积注意力,按配置页的文献依据与消融关系归类,Set111.md
+PrecisionOLS,残差回归,六种子主表,项目设计,,,项目内对照或计算规则,PrecisionOLS.md
+Cross1100,跨主干门控,六种子主表,两类都有,05 CHAT-GNN,Noise2Noise、OCCAM、局部专家混合,按配置页的文献依据与消融关系归类,Cross1100.md
+Batch100,跨批次残差,六种子主表,本轮新增,,Stan 分组建模案例,按配置页的文献依据与消融关系归类,Batch100.md
+Ridge,残差回归,六种子主表,本轮新增,,岭回归,分类页记录岭惩罚，残差回归规则为项目设计,Ridge.md
+Set011,条件集合,六种子主表,两类都有,18 Set Transformer,Deep Sets、缩放点积注意力,按配置页的文献依据与消融关系归类,Set011.md
+MeanAC,预测组合,六种子主表,本轮新增,,LoRA,LoRA 仅为低维映射启发,MeanAC.md
+ZeroIntercept,残差回归,六种子主表,本轮新增,,岭回归,分类页记录岭惩罚，残差回归规则为项目设计,ZeroIntercept.md
+Set101,条件集合,六种子主表,两类都有,18 Set Transformer,Deep Sets、缩放点积注意力,按配置页的文献依据与消融关系归类,Set101.md
+Diff10,潜空间相减,六种子主表,项目设计,,,原论文仅对应公共主干，差分规则为项目设计,Diff10.md
+Set010,条件集合,六种子主表,本轮新增,,Deep Sets,按配置页的文献依据与消融关系归类,Set010.md
+Set110,条件集合,六种子主表,本轮新增,,Deep Sets,按配置页的文献依据与消融关系归类,Set110.md
+Set001,条件集合,六种子主表,两类都有,18 Set Transformer,Deep Sets、缩放点积注意力,按配置页的文献依据与消融关系归类,Set001.md
+Dual100,双分支网络,六种子主表,本轮新增,,LoRA,LoRA 仅为低维映射启发,Dual100.md
+Set000,条件集合,六种子主表,本轮新增,,Deep Sets,按配置页的文献依据与消融关系归类,Set000.md
+Set100,条件集合,六种子主表,本轮新增,,Deep Sets,按配置页的文献依据与消融关系归类,Set100.md
+Gate1001,门控消融,六种子主表,本轮新增,,Noise2Noise、OCCAM、局部专家混合,按配置页的文献依据与消融关系归类,Gate1001.md
+Diff11,潜空间相减,六种子主表,项目设计,,,原论文仅对应公共主干，差分规则为项目设计,Diff11.md
+Gate1000,门控消融,六种子主表,本轮新增,,Noise2Noise、局部专家混合,按配置页的文献依据与消融关系归类,Gate1000.md
+Intercept,残差回归,六种子主表,项目设计,,,项目内对照或计算规则,Intercept.md
+Mean11,群体微调,六种子主表,本轮新增,,OCCAM、参数指数移动平均,按配置页的文献依据与消融关系归类,Mean11.md
+Mean10,群体微调,六种子主表,本轮新增,,OCCAM,按配置页的文献依据与消融关系归类,Mean10.md
+Sub10,条件间变异,六种子主表,项目设计,,,项目内对照或计算规则,Sub10.md
+Sham1,条件间变异,六种子主表,本轮新增,,PCA 综述,按配置页的文献依据与消融关系归类,Sham1.md
+Batch111,跨批次残差,六种子主表,本轮新增,,Stan 分组建模案例,按配置页的文献依据与消融关系归类,Batch111.md
+Batch101,跨批次残差,六种子主表,本轮新增,,Stan 分组建模案例,按配置页的文献依据与消融关系归类,Batch101.md
+Batch011,跨批次残差,六种子主表,本轮新增,,Stan 分组建模案例,按配置页的文献依据与消融关系归类,Batch011.md
+Batch001,跨批次残差,六种子主表,本轮新增,,Stan 分组建模案例,按配置页的文献依据与消融关系归类,Batch001.md
+Boost001,提升树,六种子主表,本轮新增,,HistGradientBoosting 实现文档、梯度提升,按配置页的文献依据与消融关系归类,Boost001.md
+Dual010,双分支网络,六种子主表,本轮新增,,LoRA,LoRA 仅为低维映射启发,Dual010.md
+Dual001,双分支网络,六种子主表,本轮新增,,LoRA,LoRA 仅为低维映射启发,Dual001.md
+Dual011,双分支网络,六种子主表,本轮新增,,LoRA,LoRA 仅为低维映射启发,Dual011.md
+CHAT-GNN_Weighted,图机制对照,六种子主表,上周沿用,05 CHAT-GNN,,按配置页的文献依据与消融关系归类,CHAT-GNN_Weighted.md
+Dual000,双分支网络,六种子主表,本轮新增,,LoRA,LoRA 仅为低维映射启发,Dual000.md
+PairGlobal,零剂量校正,六种子主表,项目设计,,,项目内对照或计算规则,PairGlobal.md
+PairBatch,零剂量校正,六种子主表,项目设计,,,项目内对照或计算规则,PairBatch.md
+Boost101,提升树,六种子主表,本轮新增,,HistGradientBoosting 实现文档、梯度提升,按配置页的文献依据与消融关系归类,Boost101.md
+Effect,主干与校正,六种子主表,本轮新增,,OCCAM,按配置页的文献依据与消融关系归类,Effect.md
+Sub01,条件间变异,六种子主表,本轮新增,,PCA 综述,按配置页的文献依据与消融关系归类,Sub01.md
+Boost011,提升树,六种子主表,本轮新增,,HistGradientBoosting 实现文档、梯度提升,按配置页的文献依据与消融关系归类,Boost011.md
+CHAT-GNN,主干与校正,六种子主表,上周沿用,05 CHAT-GNN,,按配置页的文献依据与消融关系归类,CHAT-GNN.md
+CHAT-GNN_Rewired,图机制对照,六种子主表,上周沿用,05 CHAT-GNN,,按配置页的文献依据与消融关系归类,CHAT-GNN_Rewired.md
+Sub00,条件间变异,六种子主表,项目设计,,,项目内对照或计算规则,Sub00.md
+Sham0,条件间变异,六种子主表,本轮新增,,PCA 综述,按配置页的文献依据与消融关系归类,Sham0.md
+CHAT-GNN_Effect,主干与校正,六种子主表,两类都有,05 CHAT-GNN,OCCAM,按配置页的文献依据与消融关系归类,CHAT-GNN_Effect.md
+Boost111,提升树,六种子主表,本轮新增,,HistGradientBoosting 实现文档、梯度提升,按配置页的文献依据与消融关系归类,Boost111.md
+CHAT-GNN_Self,图机制对照,六种子主表,上周沿用,05 CHAT-GNN,,按配置页的文献依据与消融关系归类,CHAT-GNN_Self.md
+Diff00,潜空间相减,六种子主表,项目设计,,,原论文仅对应公共主干，差分规则为项目设计,Diff00.md
+Diff01,潜空间相减,六种子主表,项目设计,,,原论文仅对应公共主干，差分规则为项目设计,Diff01.md
+Boost110,提升树,六种子主表,本轮新增,,HistGradientBoosting 实现文档、梯度提升,按配置页的文献依据与消融关系归类,Boost110.md
+Boost010,提升树,六种子主表,本轮新增,,HistGradientBoosting 实现文档、梯度提升,按配置页的文献依据与消融关系归类,Boost010.md
+Boost100,提升树,六种子主表,本轮新增,,HistGradientBoosting 实现文档、梯度提升,按配置页的文献依据与消融关系归类,Boost100.md
+Boost000,提升树,六种子主表,本轮新增,,HistGradientBoosting 实现文档、梯度提升,按配置页的文献依据与消融关系归类,Boost000.md
+CellMPT,条件内变异,六种子主表,本轮新增,,PCA 综述、非负堆叠回归,按配置页的文献依据与消融关系归类,CellMPT.md
+MPT,主干对照,六种子主表,本轮新增,,非负堆叠回归,按配置页的文献依据与消融关系归类,MPT.md
+SwapMPT,条件内变异,六种子主表,本轮新增,,PCA 综述、非负堆叠回归,按配置页的文献依据与消融关系归类,SwapMPT.md
+PairOne,零剂量校正,六种子主表,项目设计,,,项目内对照或计算规则,PairOne.md
+CHAT-GNN_SiLU,图分支消融,三种子补充,上周沿用,03 TabINR、05 CHAT-GNN,,按配置页的文献依据与消融关系归类,CHAT-GNN_SiLU.md
+CHAT-GNN_SiLU_NoContrast,图分支消融,三种子补充,上周沿用,03 TabINR、05 CHAT-GNN,,按配置页的文献依据与消融关系归类,CHAT-GNN_SiLU_NoContrast.md
+CHAT-GNN_INR_NoContrast,图分支消融,三种子补充,上周沿用,03 TabINR、05 CHAT-GNN,,按配置页的文献依据与消融关系归类,CHAT-GNN_INR_NoContrast.md
+CHAT-GNN_Effect_SiLU,图分支消融,三种子补充,两类都有,03 TabINR、05 CHAT-GNN,OCCAM,按配置页的文献依据与消融关系归类,CHAT-GNN_Effect_SiLU.md
+CHAT-GNN_Effect_INR_NoContrast,图分支消融,三种子补充,两类都有,03 TabINR、05 CHAT-GNN,OCCAM,按配置页的文献依据与消融关系归类,CHAT-GNN_Effect_INR_NoContrast.md
+CHAT-GNN_Effect_SiLU_NoContrast,图分支消融,三种子补充,两类都有,03 TabINR、05 CHAT-GNN,OCCAM,按配置页的文献依据与消融关系归类,CHAT-GNN_Effect_SiLU_NoContrast.md
+CHAT-GNN_Perm2,图分支消融,三种子补充,上周沿用,03 TabINR、05 CHAT-GNN,,按配置页的文献依据与消融关系归类,CHAT-GNN_Perm2.md
+CHAT-GNN_Perm1,图分支消融,三种子补充,上周沿用,03 TabINR、05 CHAT-GNN,,按配置页的文献依据与消融关系归类,CHAT-GNN_Perm1.md
+CHAT-GNN_INR_NoGene,图分支消融,三种子补充,上周沿用,03 TabINR、05 CHAT-GNN,,按配置页的文献依据与消融关系归类,CHAT-GNN_INR_NoGene.md
+CHAT-GNN_Effect_Perm1,图分支消融,三种子补充,两类都有,03 TabINR、05 CHAT-GNN,OCCAM,按配置页的文献依据与消融关系归类,CHAT-GNN_Effect_Perm1.md
+CHAT-GNN_Effect_Perm2,图分支消融,三种子补充,两类都有,03 TabINR、05 CHAT-GNN,OCCAM,按配置页的文献依据与消融关系归类,CHAT-GNN_Effect_Perm2.md
+CHAT-GNN_Effect_INR_NoGene,图分支消融,三种子补充,两类都有,03 TabINR、05 CHAT-GNN,OCCAM,按配置页的文献依据与消融关系归类,CHAT-GNN_Effect_INR_NoGene.md
+CHAT-GNN_Ridge,图分支消融,三种子补充,两类都有,05 CHAT-GNN,岭回归,按配置页的文献依据与消融关系归类,CHAT-GNN_Ridge.md
+CHAT-GNN_Effect_Ridge,图分支消融,三种子补充,两类都有,05 CHAT-GNN,OCCAM、岭回归,按配置页的文献依据与消融关系归类,CHAT-GNN_Effect_Ridge.md
+Mix_FBSPT,仅全测,只做全测,本轮新增,,非负堆叠回归,按配置页的文献依据与消融关系归类,Mix_FBSPT.md
+Mix_FBS,仅全测,只做全测,本轮新增,,非负堆叠回归,按配置页的文献依据与消融关系归类,Mix_FBS.md
+s/TaylorNet_INR,早期试验,单种子初筛,上周沿用,03 TabINR、06 TaylorNet,,按配置页的文献依据与消融关系归类,early-TaylorNet_INR.md
+s/Residual_INR,早期试验,单种子初筛,两类都有,03 TabINR,AttentionPert,按配置页的文献依据与消融关系归类,early-Residual_INR.md
+s/NoContrast,早期试验,单种子初筛,上周沿用,03 TabINR,,按配置页的文献依据与消融关系归类,early-NoContrast.md
+s/Residual_Effect_INR,早期试验,单种子初筛,两类都有,03 TabINR,AttentionPert、OCCAM,按配置页的文献依据与消融关系归类,early-Residual_Effect_INR.md
+s/All,早期试验,单种子初筛,两类都有,18 Set Transformer,AttentionPert、FiLM,按配置页的文献依据与消融关系归类,early-All.md
+s/Polynormer_INR,早期试验,单种子初筛,上周沿用,03 TabINR、04 Polynormer,,按配置页的文献依据与消融关系归类,early-Polynormer_INR.md
+s/TaylorNet,早期试验,单种子初筛,上周沿用,06 TaylorNet,,按配置页的文献依据与消融关系归类,early-TaylorNet.md
+s/Residual,早期试验,单种子初筛,本轮新增,,AttentionPert,按配置页的文献依据与消融关系归类,early-Residual.md
+s/Trees,早期试验,单种子初筛,本轮新增,,极端随机树,按配置页的文献依据与消融关系归类,early-Trees.md
+s/Deep,早期试验,单种子初筛,本轮新增,,ResNet,按配置页的文献依据与消融关系归类,early-Deep.md
+s/DeepScale,早期试验,单种子初筛,两类都有,07 RealMLP,ResNet,按配置页的文献依据与消融关系归类,early-DeepScale.md
+s/GateSet,早期试验,单种子初筛,上周沿用,18 Set Transformer,,按配置页的文献依据与消融关系归类,early-GateSet.md
+s/NoGene,早期试验,单种子初筛,上周沿用,03 TabINR,,按配置页的文献依据与消融关系归类,early-NoGene.md
+s/Scale,早期试验,单种子初筛,上周沿用,07 RealMLP,,按配置页的文献依据与消融关系归类,early-Scale.md
+s/Router,早期试验,单种子初筛,本轮新增,,局部专家混合,按配置页的文献依据与消融关系归类,early-Router.md
+s/Policy,早期试验,单种子初筛,本轮新增,,REINFORCE,初筛 · 单步策略梯度,early-Policy.md
+s/FiLM,早期试验,单种子初筛,本轮新增,,FiLM,按配置页的文献依据与消融关系归类,early-FiLM.md
+s/Mask,早期试验,单种子初筛,上周沿用,01 ReMasker,,初筛 · 掩码去噪预训练,early-Mask.md
+s/Residual_GateSet,早期试验,单种子初筛,两类都有,18 Set Transformer,AttentionPert,按配置页的文献依据与消融关系归类,early-Residual_GateSet.md
+s/Polynormer,早期试验,单种子初筛,上周沿用,04 Polynormer,,按配置页的文献依据与消融关系归类,early-Polynormer.md
+s/Residual_Effect,早期试验,单种子初筛,本轮新增,,AttentionPert、OCCAM,按配置页的文献依据与消融关系归类,early-Residual_Effect.md
+s/Retrieval,早期试验,单种子初筛,上周沿用,08 TabR,,按配置页的文献依据与消融关系归类,early-Retrieval.md
+s/PMAE_INR,早期试验,单种子初筛,上周沿用,02 PMAE、03 TabINR,,条件掩码分支，与 Mask 分开,early-PMAE_INR.md
+s/Ridge,早期试验,单种子初筛,本轮新增,,岭回归,按配置页的文献依据与消融关系归类,early-Ridge.md
+s/PMAE,早期试验,单种子初筛,上周沿用,02 PMAE,,条件掩码分支，与 Mask 分开,early-PMAE.md
+s/Uniform,早期试验,单种子初筛,项目设计,,,项目内对照或计算规则,early-Uniform.md

@@ -11,6 +11,7 @@
 | 改动位置与计算 | 缩放只作用于对照表达。残差块在相加后、解码前处理 32 维向量。 |
 | 计算式或目标 | h = E(x ⊙ g) + u，h′ = h + MLP(h) |
 | 训练、校准与选点 | 按细胞平均重建平方误差，每轮按验证重建 MSE 最低选点。 |
+| [文献来源](../origins.md) | 🟦 上周沿用 · 07 RealMLP<br>🟧 本轮新增 · ResNet |
 | 灵感与出处 | [RealMLP（2024）](https://proceedings.neurips.cc/paper_files/paper/2024/hash/2ee1c87245956e3eaa71aaba5f5753eb-Abstract-Conference.html)、[ResNet（2015，预印本）](https://arxiv.org/abs/1512.03385) |
 | 设计性质 | 双模块组合 |
 

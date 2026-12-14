@@ -11,6 +11,7 @@
 | 改动位置与计算 | 在扰动表示 u 后加零初始化的 32 维交互项。单靶查询时交互项为零，三靶条件同时激活三对与三元项。 |
 | 计算式或目标 | u′ = u + W[ab, ac, bc, abc] |
 | 训练、校准与选点 | 按细胞平均重建平方误差，每轮按验证重建 MSE 最低选点。 |
+| [文献来源](../origins.md) | 🟧 本轮新增 · AttentionPert |
 | 灵感与出处 | [AttentionPert（2024）](https://pmc.ncbi.nlm.nih.gov/articles/PMC11211811/) |
 | 设计性质 | 单模块改造 |
 

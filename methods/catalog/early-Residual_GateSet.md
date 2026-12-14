@@ -11,6 +11,7 @@
 | 改动位置与计算 | 两个分支并行修正扰动表示。单靶查询时 R 为零，G 仍可贡献。 |
 | 计算式或目标 | h = z + u + R + G |
 | 训练、校准与选点 | 按细胞平均重建平方误差，每轮按验证重建 MSE 最低选点。 |
+| [文献来源](../origins.md) | 🟦 上周沿用 · 18 Set Transformer<br>🟧 本轮新增 · AttentionPert |
 | 灵感与出处 | [AttentionPert（2024）](https://pmc.ncbi.nlm.nih.gov/articles/PMC11211811/)、[Set Transformer（2019）](https://proceedings.mlr.press/v97/lee19d.html) |
 | 设计性质 | 双模块组合 |
 

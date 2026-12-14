@@ -11,6 +11,7 @@
 | 改动位置与计算 | 冻结已选主干 F，用训练侧预测、组合与对照特征估计校正量。s 为训练残差的均方根尺度。 |
 | 计算式或目标 | ŷ = F + s·INR(x, 基因编号) |
 | 训练、校准与选点 | 按细胞平均重建平方误差，每轮按验证重建 MSE 最低选点。固定主干后用可见单靶的尺度归一化 MSE 训练校正头，按验证单靶 MSE 最低选点。 |
+| [文献来源](../origins.md) | 🟦 上周沿用 · 03 TabINR<br>🟧 本轮新增 · AttentionPert |
 | 灵感与出处 | [AttentionPert（2024）](https://pmc.ncbi.nlm.nih.gov/articles/PMC11211811/)、[TabINR（2025，预印本）](https://arxiv.org/abs/2510.01136) |
 | 设计性质 | 两阶段组合 |
 

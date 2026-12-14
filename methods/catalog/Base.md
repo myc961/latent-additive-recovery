@@ -11,6 +11,7 @@
 | 改动位置与计算 | 对照表达与批次进入表达编码器，三位扰动标签进入扰动编码器。 |
 | 计算式或目标 | z = Eₓ(x,b) + Eₚ(p)，ŷ = D(z,b) − x 再按训练对照取均值 |
 | 训练、校准与选点 | 逐细胞表达重建平方误差，主干按验证重建 MSE 选点。 |
+| [文献来源](../origins.md) | 🟦 上周沿用 · 11 PerturBench LatentAdditive |
 | 灵感与出处 | [PerturBench（2024，预印本）](https://arxiv.org/abs/2408.10609) 的 LatentAdditive。 |
 | 设计性质 | 已发表模型的三靶任务适配。 |
 

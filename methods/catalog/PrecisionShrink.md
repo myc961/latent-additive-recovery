@@ -11,6 +11,7 @@
 | 改动位置与计算 | 逐批逐基因合并双靶减可见搭档、三靶减互补双靶，得到 D。r = 0.01s²/(0.01s² + V均)，s² 是合并组内方差，V均 是等权差分的估计方差。 |
 | 计算式或目标 | U = F + r(D − F)，ŷ = 凸组合(F, B, A, U，全测加 S) |
 | 训练、校准与选点 | 可见单靶验证 MSE 最小，权重非负且和为 1，跨批次、查询和基因共享。 |
+| [文献来源](../origins.md) | 🟧 本轮新增 · 方差收缩、逆方差加权指南 |
 | 灵感与出处 | 参考 [Cochrane 逆方差加权](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-10) 和 [Smyth 的方差收缩（2004）](https://pubmed.ncbi.nlm.nih.gov/16646809/)。固定平滑强度为本项目设计。 |
 | 设计性质 | 差分收缩实验，限制噪声较大时差分对预测的影响。 |
 

@@ -1,5 +1,7 @@
 # SumABC · 三种残差校正相加
 
+🟧 **本轮新增依据** · LoRA、PCA 综述。LoRA 仅提供低维映射方面的启发。公共主干沿用上周第 11 项。[查看来源对照](origins.md)
+
 [方法索引](README.md) · [主干](Base.md) · [预测图](../gallery/README.md) · [训练曲线](../learning-curves/README.md)
 
 这里的 A、B、C 指三个校正分支。三者从同一个冻结的 Base 预测 $F$ 出发，分别处理对照重建误差、条件间变动范围和仍可学习的系统偏差。

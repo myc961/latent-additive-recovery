@@ -11,6 +11,7 @@
 | 改动位置与计算 | 每个表达列乘以初值为 1 的共享系数。批次变量不缩放。 |
 | 计算式或目标 | x′ = x ⊙ g |
 | 训练、校准与选点 | 按细胞平均重建平方误差，每轮按验证重建 MSE 最低选点。 |
+| [文献来源](../origins.md) | 🟦 上周沿用 · 07 RealMLP |
 | 灵感与出处 | [RealMLP（2024）](https://proceedings.neurips.cc/paper_files/paper/2024/hash/2ee1c87245956e3eaa71aaba5f5753eb-Abstract-Conference.html) |
 | 设计性质 | 单模块改造 |
 

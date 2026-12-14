@@ -1,5 +1,7 @@
 # Tune001 · 群体微调与多来源校准
 
+🟧 **本轮新增依据** · OCCAM、非负堆叠回归。公共主干沿用上周第 11 项。[查看来源对照](origins.md)
+
 [OCCAM 的启发与 001 三位开关](cts/README.md#tune001) · [和 CellFMPT、S 的组合消融](cts/results.md)
 
 [方法索引](README.md) · [主干](Base.md) · [预测图](../gallery/README.md) · [训练曲线](../learning-curves/README.md)

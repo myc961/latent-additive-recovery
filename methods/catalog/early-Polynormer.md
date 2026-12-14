@@ -11,6 +11,7 @@
 | 改动位置与计算 | 同一查询与键映射用于全图传播。扣除对照节点表示后加入扰动支路。图只按靶点标签连边。 |
 | 计算式或目标 | u′ = u + G(条件) − G(对照) |
 | 训练、校准与选点 | 按细胞平均重建平方误差，每轮按验证重建 MSE 最低选点。 |
+| [文献来源](../origins.md) | 🟦 上周沿用 · 04 Polynormer |
 | 灵感与出处 | [Polynormer（2024）](https://proceedings.iclr.cc/paper_files/paper/2024/hash/4ff87ac8f2f86bd471e25bed6eb69d77-Abstract-Conference.html) |
 | 设计性质 | 条件表分支改造 |
 
