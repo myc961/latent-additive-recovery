@@ -1,6 +1,6 @@
 # 改进方法的文献来源
 
-[首页](../README.md) · [234 项标记表](catalog/origins.csv) · [六种子排名](../results/exploration/README.md) · [补充实验](../results/exploration/supplement.md) · [强化学习与预训练](#training)
+[首页](../README.md) · [上周 31 种方法完整评分表](../README.md#previous-31) · [234 项标记表](catalog/origins.csv) · [六种子排名](../results/exploration/README.md) · [补充实验](../results/exploration/supplement.md) · [强化学习与预训练](#training)
 
 以[上周 31 篇论文清单](https://github.com/myc961/triplet-single-target-recovery-31/tree/242a016964e19dfebd79205663b4f61af85b877a)为对照，按论文身份核对。同一论文的预印本、会议版和公式链接合并计一次。
 
@@ -14,6 +14,8 @@
 **标记只说明参考来源。** “新增”以这份清单为界，不代表论文近期发表、团队首次阅读或模型首创。具体借用了什么、关闭了什么，以每项的模块开关和实现为准。公共主干 11 只在原版行标出，避免把每一次改动都计作沿用了上周的模块。
 
 ## 上周哪些论文进入了这次改进
+
+[上周评分表](../README.md#previous-31)的“周末用途”一栏标出下列十项。第 11 项提供公共主干，其余九项分别启发了不同实验。下表列出每项思路对应的配置。是否提高分数，要看该配置与配对对照的实测差值。
 
 | 原项目编号与方法 | 原论文 | 这次怎么用 | 本项目配置 |
 | --- | --- | --- | --- |

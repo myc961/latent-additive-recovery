@@ -4,7 +4,7 @@
 
 下表保留第一阶段的结果。
 
-[首页](../README.md) · [指标和基线](formulas.md) · [复算方法](../VERIFICATION.md) · [消融实验](ablations.md) · [完整探索记录](exploration/README.md)
+[首页](../README.md) · [上周 31 种方法与周末用途](../README.md#previous-31) · [上周原始精度](previous-31/scores-summary.csv) · [指标和基线](formulas.md) · [复算方法](../VERIFICATION.md) · [消融实验](ablations.md) · [完整探索记录](exploration/README.md)
 
 | 设置 | 组合 1 | 组合 2 | 组合 3 | 组合 4 | 图表 |
 | --- | --- | --- | --- | --- | --- |
