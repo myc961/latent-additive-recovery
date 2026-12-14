@@ -1,5 +1,9 @@
 # 234 项实验配置索引
 
+[P、R、S 七项消融](../prs/README.md) · [29 类改动的出处与创新点](../provenance.md)
+
+本目录保留历史 234 项。新七项使用相同的原版参照，另列在新增消融页。
+
 [首页](../../README.md) · [模块与组合关系](../modules.md) · [192 项主表](../../results/exploration/README.md) · [42 项补充](../../results/exploration/supplement.md) · [全部说明 CSV](configurations.csv) · [四指标与对照 CSV](scores.csv) · [代码目录](../implementation/README.md)
 
 **从一个名字查到整套实现。** 例如 [Pool11100](Pool11100.md) 由三份预测等权组合。打开成员 [CHAT-GNN_INR](CHAT-GNN_INR.md)，可以继续查看条件图如何连接、残差头如何训练，以及去掉残差头的结果。

@@ -1,8 +1,10 @@
 # LatentAdditive · 从三靶组合恢复单靶效应
 
-[逐靶成绩](results/README.md) · [预测与训练曲线](learning-curves/README.md) · [消融实验](results/ablations.md) · [全部配置](results/exploration/README.md) · [数据划分](protocol/README.md) · [复算](VERIFICATION.md) · [Word 总表](results/method-report.docx)
+[逐靶成绩](results/README.md) · [预测与训练曲线](learning-curves/README.md) · [消融实验](results/ablations.md) · [历史配置](results/exploration/README.md) · [数据划分](protocol/README.md) · [复算](VERIFICATION.md) · [Word 总表](results/method-report.docx)
 
 [模块组合与论文来源](methods/modules.md) · [234 项配置详解](methods/catalog/README.md) · [实验代码节选](methods/implementation/README.md)
+
+[**P、R、S 设计与七项消融**](methods/prs/README.md) · [**29 类改动的文献出处与创新点**](methods/provenance.md)
 
 ## 评分总表
 
@@ -101,7 +103,26 @@
 
 **如何理解差值**　表中是 ATE-Pearson 的绝对变化。六个种子共用相同划分，部分组还共用细胞。[旧版单种子与本版六种子对照](VERIFICATION.md)列出了原版的对应分数及硬件差异。六个种子不能当作六次独立生物实验。零测与全测使用的测试细胞不同，只在相同数据集和测量设置内比较方法。
 
-**如何理解排名**　首页重点分析三种改法。纳入集成后，[192 个完整配置](results/exploration/README.md)中最高分为 [Pool11100](methods/catalog/Pool11100.md) 的 0.703342，较原版提高 0.015222，较三份原版预测集成的均分高 0.002373。多次比较复用了同一批测试结果，排名具有探索性。另有 [42 个补充配置](results/exploration/supplement.md)单独报告。
+**如何理解排名**　上表重点分析三种早期改法。纳入集成后，[192 个完整配置](results/exploration/README.md)中最高分为 [Pool11100](methods/catalog/Pool11100.md) 的 0.703342，较原版提高 0.015222，较三份原版预测集成的均分高 0.002373。多次比较复用了同一批测试结果，排名具有探索性。另有 [42 个补充配置](results/exploration/supplement.md)单独报告。
+
+### P、R、S 新增消融 · 平均 ATE-Pearson
+
+在同一冻结原版上，P 保留配对差分，R 学习差分可靠性，S 将共享偏移与靶点特异修正分开。每种组合都重新拟合开启的分支。下表与历史主表使用相同的 48 折和 6 个种子，原版只作参照。
+
+| 配置 | 90063 零测 | 90063 全测 | 211862 零测 | 211862 全测 | 四项均分 | 相对原版 | 改善数 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **S** | **0.683290** | **0.645202** | **0.644510** | **0.807310** | **0.695078** | **+0.006957** | **37/48** |
+| RS | 0.682984 | 0.645288 | 0.643289 | 0.806220 | 0.694445 | +0.006325 | 35/48 |
+| PRS | 0.682753 | 0.645300 | 0.642885 | 0.805582 | 0.694130 | +0.006009 | 32/48 |
+| PS | 0.682819 | 0.645144 | 0.642597 | 0.805665 | 0.694056 | +0.005936 | 31/48 |
+| Base | 0.674956 | 0.625197 | 0.647048 | 0.805282 | 0.688120 | 参照 | — |
+| PR | 0.674707 | 0.625212 | 0.647405 | 0.804812 | 0.688034 | −0.000087 | 13/48 |
+| R | 0.674873 | 0.625257 | 0.646875 | 0.805003 | 0.688002 | −0.000118 | 14/48 |
+| P | 0.674742 | 0.625197 | 0.647213 | 0.804850 | 0.688000 | −0.000120 | 12/48 |
+
+**单加 S 在这轮表现最好。** 它在 48 个方向与设置中有 37 个改善，但 GSE211862 零测下降 0.002538。三支合用低于单加 S，P、R 单加也没有平均收益。历史三项重点改动与本轮分别列示，避免把早期配置中的同名字母混为一谈。
+
+[模块出处与设计](methods/prs/README.md) · [四种组合的验证问题](methods/prs/README.md#七种配置怎样训练) · [四项指标](methods/prs/README.md#分设置的完整指标) · [训练实现节选](methods/prs/implementation.md) · [分数复算](methods/prs/check.py)
 
 ## 实测与预测 · 训练和验证曲线
 
@@ -175,6 +196,8 @@ python learning-curves/redraw.py --check
 主表的四个方案和简单基线提供逐基因效应向量。其他完整配置可从逐方向记录重新汇总。原始单细胞矩阵、检查点与覆盖全部配置的端到端训练流程未打包。
 
 ## 方法与论文总表
+
+[逐类出处与设计贡献](methods/provenance.md) · [P、R、S 及四种联合配置](methods/prs/README.md)
 
 [29 类改动与全部 234 项配置](methods/catalog/README.md) · [逐项来源与开关 CSV](methods/catalog/configurations.csv) · [逐项分数与对照 CSV](methods/catalog/scores.csv)
 

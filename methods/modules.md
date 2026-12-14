@@ -1,5 +1,9 @@
 # 从 LatentAdditive 到各个组合
 
+[P、R、S 七项消融](prs/README.md) · [29 类改动的出处与创新点](provenance.md)
+
+新增消融的 P、R、S 分别指配对保留、可靠性学习和共享与特异效应。下文 Pool、FMPT 的同名字母沿用各自定义。
+
 [首页](../README.md) · [全部 29 类配置](catalog/README.md) · [主表](../results/exploration/README.md) · [训练曲线](../learning-curves/README.md)
 
 一项改动可以发生在主干内部、训练目标、冻结后的预测校正，或最终的预测融合。位置不同，验证其贡献的对照也不同。

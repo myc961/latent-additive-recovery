@@ -1,5 +1,9 @@
 # 三靶恢复单靶的四种预测方案
 
+[P、R、S 七项消融](prs/README.md) · [29 类改动的出处与创新点](provenance.md)
+
+本页保留原版和三个历史重点方案。新增七项以相同原版为参照，单独列出。
+
 [项目首页](../README.md) · [全部结果](../results/README.md) · [实测与预测](../gallery/README.md) · [训练与验证曲线](../learning-curves/README.md)
 
 [模块组合与论文来源](modules.md) · [234 项配置详解](catalog/README.md) · [实验代码节选](implementation/README.md)

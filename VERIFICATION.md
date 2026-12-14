@@ -63,3 +63,9 @@ python methods/catalog/check.py
 ```
 
 程序从已有分数核对 [234 项说明](methods/catalog/README.md)和 1,164 行设置及汇总结果。58,848 条唯一方向与种子记录由主表 55,296 条、单种子 1,248 条、三种子 2,016 条和仅全测 288 条组成。单种子文件内重复的原版先核对再去重。每个对照只取与本项相同的数据集、测量协议、三靶组、目标及种子。程序同时检查 176 个[源代码片段](methods/implementation/README.md)与清单指纹是否一致。指纹检查只能验证片段内容与清单一致，不能替代源代码评审或端到端重训。
+
+## P、R、S 七项消融
+
+在仓库根目录运行 `python -B methods/prs/check.py`，只需 Python 标准库。校验[逐方向与种子评分](methods/prs/scores.csv)、[汇总](methods/prs/summary.csv)和[实现节选](methods/prs/implementation.md)的 SHA-256，按[原 48 折](protocol/folds.csv)核对各设置、目标与种子。另与历史结果逐一比较复用的 288 条原版记录，复算 2,304 条记录的均分、相对原版分差、改善方向计数、12 个单开关对照和 3 个平均边际变化。
+
+[本轮说明](methods/prs/README.md)与[原 234 项](methods/catalog/README.md)分开统计。脚本从保存的分数复算汇总，不能替代从原始细胞重训，也未从逐基因向量重算七项分数。

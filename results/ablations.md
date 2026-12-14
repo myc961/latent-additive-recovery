@@ -1,5 +1,9 @@
 # 三类改动的消融对照
 
+[P、R、S 七项消融](../methods/prs/README.md) · [29 类改动的出处与创新点](../methods/provenance.md)
+
+本页比较早期三个方案。新增实验给出三个模块各自的四种配对对照。
+
 [首页](../README.md) · [逐项四指标差值](ablation-deltas.csv) · [全部配置](exploration/README.md) · [方法与实现](../methods/README.md)
 
 每一行固定还原目标、测试细胞和种子，将左侧配置分数减去参照，再按方向与种子平均。正值表示提高，均为 ATE-Pearson 的绝对差值。不同消融可能重新估计验证权重，不能把各分差简单相加。
